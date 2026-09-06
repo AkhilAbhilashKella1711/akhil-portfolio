@@ -147,10 +147,17 @@ export function SlideDeck({ children }: { children: React.ReactNode }) {
 
 /** A single full-height module. Content scrolls inside it when it overflows. */
 /**
- * Marks the slide `data-more` while its inner scroller still has content below
- * the fold. A tall slide on a phone otherwise looks like it simply ends.
+ * Two things about a slide's own scroller.
+ *
+ * `data-more` marks it while content remains below the fold — a tall slide on a
+ * phone otherwise looks like it simply ends.
+ *
+ * And the scroller rewinds once the slide is fully out of view. `goToSlide`
+ * already does that for a click, a key or a wheel flick, but a swipe on a phone
+ * never goes through it: the page just snaps. Without this, coming back to a
+ * slide you had scrolled halfway drops you into its middle.
  */
-function useMoreBelow() {
+function useSlideScroll() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const sec = ref.current;
@@ -167,9 +174,23 @@ function useMoreBelow() {
     const ro = new ResizeObserver(sync);
     ro.observe(sc);
     if (sc.firstElementChild) ro.observe(sc.firstElementChild);
+
+    // fully out of the viewport — safe to rewind, and never the slide in view
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && sc.scrollTop !== 0) {
+          sc.scrollTop = 0;
+          sync();
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(sec);
+
     return () => {
       sc.removeEventListener("scroll", sync);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
   return ref;
@@ -191,7 +212,7 @@ export function Slide({
   bleed?: React.ReactNode;
   className?: string;
 }) {
-  const ref = useMoreBelow();
+  const ref = useSlideScroll();
 
   return (
     <section id={id} ref={ref} className="slide">
