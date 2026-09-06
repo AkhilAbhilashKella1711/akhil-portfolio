@@ -1,0 +1,175 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { NAV } from "@/data/content";
+import { beatAt, currentIndex, goToSlide, slideStore } from "@/lib/slides";
+import { prefersReducedMotion } from "@/lib/utils";
+import { cx } from "@/lib/utils";
+
+/**
+ * One module per screen. A wheel flick, an arrow key or a nav click flies to
+ * the next slide; a slide taller than the viewport scrolls its own content
+ * first and only then hands off. The hard part is telling a fresh gesture
+ * from trackpad inertia — see `isIntent`.
+ */
+export function SlideDeck({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    let raf = 0;
+    const track = () => {
+      slideStore.beat = beatAt();
+      slideStore.index = currentIndex();
+      raf = requestAnimationFrame(track);
+    };
+    raf = requestAnimationFrame(track);
+
+    const reduce = prefersReducedMotion();
+    let cool = 0;
+    let history: { t: number; m: number }[] = [];
+    let accum = 0;
+    let accumT = 0;
+    let accumDir = 0;
+
+    const isIntent = (dy: number, now: number) => {
+      const m = Math.abs(dy);
+      const dir = dy > 0 ? 1 : -1;
+      history.push({ t: now, m });
+      history = history.filter((h) => now - h.t < 220);
+      if (dir !== accumDir || now - accumT > 450) {
+        accum = 0;
+        accumDir = dir;
+      }
+      accum += m;
+      accumT = now;
+      if (history.length < 3) return m > 22 || accum > 90;
+      const recent = (history[history.length - 1].m + history[history.length - 2].m) / 2;
+      let older = 0;
+      for (let i = 0; i < history.length - 2; i++) older += history[i].m;
+      older /= history.length - 2;
+      // accelerating = a new gesture; decaying = the tail of the last one
+      return recent > older * 1.15 || accum > 90;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (reduce) return;
+      const dy = e.deltaY;
+      if (Math.abs(e.deltaX) > Math.abs(dy)) return;
+
+      const el = e.target instanceof Element ? e.target : null;
+
+      const rail = el?.closest<HTMLElement>("[data-rail]");
+      if (rail) {
+        const canR = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 1;
+        const canL = rail.scrollLeft > 0;
+        if ((dy > 0 && canR) || (dy < 0 && canL)) {
+          e.preventDefault();
+          rail.scrollLeft += dy;
+          return;
+        }
+      }
+
+      const inner = el?.closest<HTMLElement>("[data-slide-scroll]");
+      if (inner) {
+        const canDown = inner.scrollTop + inner.clientHeight < inner.scrollHeight - 28;
+        const canUp = inner.scrollTop > 0;
+        if ((dy > 0 && canDown) || (dy < 0 && canUp)) return;
+      }
+
+      e.preventDefault();
+      const now = performance.now();
+      if (now < cool) return;
+      if (!isIntent(dy, now)) return;
+      cool = now + 750;
+      accum = 0;
+      history = [];
+      goToSlide(currentIndex() + (dy > 0 ? 1 : -1));
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
+      const down = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
+      const up = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
+      if (down) {
+        e.preventDefault();
+        goToSlide(currentIndex() + 1);
+      }
+      if (up) {
+        e.preventDefault();
+        goToSlide(currentIndex() - 1);
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  return <main className="relative z-[2]">{children}</main>;
+}
+
+/** A single full-height module. Content scrolls inside it when it overflows. */
+export function Slide({
+  id,
+  children,
+  wide = false,
+  className,
+}: {
+  id: string;
+  children: React.ReactNode;
+  /** Let the content bleed to the right edge (used by the systems rail). */
+  wide?: boolean;
+  className?: string;
+}) {
+  return (
+    <section id={id} className="slide">
+      <div className="slide-scroll" data-slide-scroll>
+        <div className={cx(wide ? "slide-shell-wide" : "slide-shell", className)}>{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/** Right-hand beat index — where you are in the system. */
+export function SlideIndex() {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    let raf = 0;
+    let last = -1;
+    const tick = () => {
+      const i = slideStore.index;
+      if (i !== last) {
+        last = i;
+        refs.current.forEach((el, k) => el?.setAttribute("aria-current", k === i ? "true" : "false"));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return (
+    <nav className="slide-index" aria-label="Slides">
+      {NAV.map((n, i) => (
+        <button
+          key={n.id}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          type="button"
+          onClick={() => goToSlide(i)}
+          aria-label={n.label}
+          className="slide-dot"
+        >
+          <span className="mono-xs">{n.label}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
