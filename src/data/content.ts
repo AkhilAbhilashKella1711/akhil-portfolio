@@ -96,7 +96,6 @@ export const COUNTS: { value: string; label: string }[] = [
   { value: "3+", label: "Years building backends" },
   { value: live.codemeshExtensionDownloads.toLocaleString("en-US"), label: "CodeMesh editor installs" },
   { value: live.tetherdNpmDownloads.toLocaleString("en-US"), label: "Tether installs from npm" },
-  { value: "98", label: "Questions in the benchmark" },
   { value: "115", label: "Tests that need no network" },
   { value: "4", label: "LLM providers routed" },
 ];
