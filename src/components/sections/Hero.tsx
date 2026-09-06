@@ -54,48 +54,50 @@ export function Hero({ start }: { start: boolean }) {
         </span>
       </h1>
 
-      <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end">
-        <div>
-          <p className="lede max-w-[46ch]">
-            I build the layer that lets an AI agent <strong className="text-fg">actually do things</strong> —
-            intent routing, graph-grounded retrieval, guardrails, and the connector framework underneath all
-            three. <span className="text-[var(--accent-2)]">Python and FastAPI in production</span>, three
-            years running.
-          </p>
+      <div className="hero-body">
+        <p className="lede">
+          I build the layer that lets an AI agent <strong className="text-fg">actually do things</strong> —
+          intent routing, graph-grounded retrieval, guardrails, and the connector framework underneath all
+          three. <span className="text-[var(--accent-2)]">Python and FastAPI in production</span>.
+        </p>
 
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <Magnetic strength={0.24}>
-              <button type="button" onClick={() => goToSlide(3)} className="btn btn-solid">
-                See the work <span aria-hidden>→</span>
-              </button>
-            </Magnetic>
-            <Magnetic strength={0.24}>
-              <a
-                href="https://github.com/AstraKratos/tether"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn"
-              >
-                Read Tether <span aria-hidden>↗</span>
-              </a>
-            </Magnetic>
-            <Magnetic strength={0.24}>
-              <a href={`mailto:${PERSON.email}`} className="btn">
-                Email me
-              </a>
-            </Magnetic>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 lg:flex-col lg:items-end lg:text-right">
+        {/* Kept in the text column: out on the right they sat over the planet. */}
+        <div className="hero-stats">
           <span className="stat-line">
-            <em>3 yrs</em> in production
+            <em>3+ years</em> in production
           </span>
+          <span className="stat-rule" aria-hidden />
           <span className="stat-line">
             Leads a team of <em>8</em>
           </span>
-          <span className="mono-xs text-fg-faint">Open to backend &amp; AI roles · remote or Hyderabad</span>
         </div>
+
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          <Magnetic strength={0.24}>
+            <button type="button" onClick={() => goToSlide(3)} className="btn btn-solid">
+              See the work <span aria-hidden>→</span>
+            </button>
+          </Magnetic>
+          <Magnetic strength={0.24}>
+            <a
+              href="https://github.com/AstraKratos/tether"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
+              Read Tether <span aria-hidden>↗</span>
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.24}>
+            <a href={`mailto:${PERSON.email}`} className="btn">
+              Email me
+            </a>
+          </Magnetic>
+        </div>
+
+        <p className="mono-xs mt-5 text-fg-faint">
+          Open to backend &amp; AI roles · remote or Hyderabad
+        </p>
       </div>
 
       <p className="scroll-hint mono-xs">

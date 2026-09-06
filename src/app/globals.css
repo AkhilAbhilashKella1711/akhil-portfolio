@@ -414,6 +414,17 @@ html { scroll-snap-type: y mandatory; }
   to   { opacity: 1;   filter: blur(0);    transform: none; }
 }
 
+/* Hero body stays inside the text column — the stats used to live in a right
+   column, where they landed on top of the planet and were unreadable. */
+.hero-body { margin-top: clamp(1.4rem, 3vh, 2rem); max-width: 52ch; }
+.hero-body .lede { max-width: 46ch; }
+.hero-stats {
+  margin-top: clamp(1.3rem, 2.6vh, 1.9rem);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.15rem;
+}
+.stat-rule { width: 1px; align-self: stretch; background: var(--line-strong); }
+@media (max-width: 560px) { .stat-rule { display: none; } }
+
 .stat-line { font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; }
 .stat-line em { font-style: normal; color: var(--accent-1); }
 
