@@ -219,7 +219,7 @@ html { scroll-snap-type: y mandatory; }
 
 /* The veil keeps the text column readable wherever a planet drifts */
 .veil {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
   background:
     linear-gradient(90deg, var(--bg) 0%, var(--bg) 34%, transparent 70%),
     linear-gradient(180deg, transparent 70%, color-mix(in srgb, var(--bg) 92%, transparent) 100%);
@@ -282,6 +282,34 @@ html { scroll-snap-type: y mandatory; }
 .planet-label b { font-weight: 400; }
 .planet-label.is-on { opacity: 1; color: var(--fg); }
 .planet-label.is-on b { color: var(--accent-1); }
+
+/* ------------------------------------------------------------------
+   Light theme: the scene sits on paper, not in space
+   ------------------------------------------------------------------ */
+
+/* A dark scene falls away behind text on its own. A pale one does not, so the
+   veil holds its ground further across before it lets the planets through. */
+:root:not(.dark) .veil {
+  background:
+    linear-gradient(
+      90deg,
+      var(--bg) 0%,
+      var(--bg) 42%,
+      color-mix(in srgb, var(--bg) 62%, transparent) 60%,
+      transparent 80%
+    ),
+    linear-gradient(180deg, transparent 68%, color-mix(in srgb, var(--bg) 88%, transparent) 100%);
+  opacity: 1;
+}
+@media (max-width: 899px) {
+  :root:not(.dark) .veil {
+    background: linear-gradient(180deg, transparent 0%, transparent 18%, var(--bg) 44%);
+  }
+}
+
+/* Faint grey on cream is a great deal fainter than faint grey on black. */
+:root:not(.dark) .planet-label { opacity: 0.4; color: var(--fg-muted); }
+:root:not(.dark) .planet-label.is-on { opacity: 1; color: var(--fg); }
 
 /* ------------------------------------------------------------------
    Effects

@@ -23,7 +23,7 @@ const VERT = /* glsl */ `
 
 const BODY_FRAG = /* glsl */ `
   uniform vec3 uA; uniform vec3 uB; uniform vec3 uRim; uniform vec3 uSun;
-  uniform float uTime; uniform float uAmbient;
+  uniform float uTime; uniform float uAmbient; uniform float uPaper;
   varying vec3 vN; varying vec3 vP; varying vec3 vO;
   void main() {
     vec3 N = normalize(vN);
@@ -32,11 +32,19 @@ const BODY_FRAG = /* glsl */ `
     float diff = max(dot(N, L), 0.0);
     float f = pow(1.0 - max(dot(N, V), 0.0), 2.6);
     float band = 0.5 + 0.5 * sin(vO.y * 9.0 + sin(vO.x * 4.0 + uTime * 0.05) * 1.2);
-    vec3 body = mix(uB, uA, band * 0.55 + 0.25);
+    // On paper the mix leans on each body's dark tone instead of its bright one,
+    // or the mint and sage planets read as smudges of the background.
+    float k = mix(band * 0.55 + 0.25, band * 0.40 + 0.04, uPaper);
+    vec3 body = mix(uB, uA, k);
     vec3 col = body * (0.05 + 0.10 * uAmbient + 0.95 * diff)
              + body * f * 0.55
              + uRim * pow(f, 3.0) * 0.30 * (0.25 + diff);
-    gl_FragColor = vec4(col, 1.0);
+    // These bodies are pastels chosen to glow against black. On paper the same
+    // colours disappear, so deepen the midtones and press the limb darker —
+    // enough contrast to read as an object rather than a smudge.
+    vec3 paper = pow(clamp(col, 0.0, 1.0), vec3(1.5)) * 0.86
+               + uRim * pow(f, 2.0) * 0.16;
+    gl_FragColor = vec4(mix(col, paper, uPaper), 1.0);
   }
 `;
 
@@ -100,10 +108,10 @@ function Sun({ colors, quality }: { colors: SceneColors; quality: number }) {
     if (mat.current) {
       mat.current.uniforms.uTime.value = t;
       mat.current.uniforms.uA.value.copy(colors.sun);
-      mat.current.uniforms.uB.value.copy(colors.a1);
+      mat.current.uniforms.uB.value.copy(colors.dark ? colors.a1 : colors.corona);
     }
     const pulse = 1 + Math.sin(t * 1.3) * 0.03;
-    glow.current?.scale.setScalar(5.2 * pulse);
+    glow.current?.scale.setScalar((colors.dark ? 5.2 : 2.9) * pulse);
     halo.current?.scale.setScalar(8 * (2 - pulse));
   });
 
@@ -115,26 +123,29 @@ function Sun({ colors, quality }: { colors: SceneColors; quality: number }) {
         <sphereGeometry args={[1.15, quality > 0.6 ? 48 : 24, quality > 0.6 ? 32 : 18]} />
         <shaderMaterial ref={mat} vertexShader={VERT} fragmentShader={SUN_FRAG} uniforms={uniforms} />
       </mesh>
-      <sprite ref={glow} scale={5.2}>
+      <sprite ref={glow} scale={colors.dark ? 5.2 : 2.9}>
         <spriteMaterial
           map={tex}
           color={colors.corona}
           transparent
-          opacity={colors.dark ? 0.75 : 0.45}
+          opacity={colors.dark ? 0.75 : 0.3}
           depthWrite={false}
           blending={blending}
         />
       </sprite>
-      <sprite ref={halo} scale={8}>
-        <spriteMaterial
-          map={tex}
-          color={colors.a1}
-          transparent
-          opacity={colors.dark ? 0.16 : 0.14}
-          depthWrite={false}
-          blending={blending}
-        />
-      </sprite>
+      {/* the wide violet halo only makes sense as light on black */}
+      {colors.dark && (
+        <sprite ref={halo} scale={8}>
+          <spriteMaterial
+            map={tex}
+            color={colors.a1}
+            transparent
+            opacity={0.16}
+            depthWrite={false}
+            blending={blending}
+          />
+        </sprite>
+      )}
     </group>
   );
 }
@@ -160,7 +171,7 @@ function Orbits({ colors }: { colors: SceneColors }) {
     lines.forEach((l) => {
       const m = l.material as THREE.LineBasicMaterial;
       m.color.copy(colors.orbit);
-      m.opacity = colors.dark ? 0.22 : 0.3;
+      m.opacity = colors.dark ? 0.22 : 0.45;
     });
   });
 
@@ -199,6 +210,7 @@ function Planet({
       uSun: { value: sunView },
       uTime: { value: 0 },
       uAmbient: { value: colors.ambient },
+      uPaper: { value: colors.dark ? 0 : 1 },
     }),
     [], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -212,6 +224,7 @@ function Planet({
         uSun: { value: sunView },
         uTime: { value: 0 },
         uAmbient: { value: colors.ambient },
+        uPaper: { value: colors.dark ? 0 : 1 },
       })),
     [], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -229,6 +242,7 @@ function Planet({
     uniforms.uTime.value = t;
     uniforms.uRim.value.copy(colors.rim);
     uniforms.uAmbient.value = colors.ambient;
+    uniforms.uPaper.value = colors.dark ? 0 : 1;
 
     moons.current?.children.forEach((m, k) => {
       const d = spec.radius * (2.1 + k * 0.8);
@@ -239,6 +253,7 @@ function Planet({
         u.uTime.value = t;
         u.uRim.value.copy(colors.rim);
         u.uAmbient.value = colors.ambient;
+        u.uPaper.value = colors.dark ? 0 : 1;
       }
     });
   });
@@ -256,10 +271,13 @@ function Planet({
       {spec.ring && (
         <mesh ref={ring} rotation={[Math.PI / 2 + spec.ring.tilt, 0.4, 0]}>
           <ringGeometry args={[spec.radius * spec.ring.inner, spec.radius * spec.ring.outer, 96]} />
+          {/* the ring is drawn in the body's bright tone, which on paper is a
+              pale disc floating over a pale ground — so on light it uses the
+              dark tone and sits back */}
           <meshBasicMaterial
-            color={spec.a}
+            color={colors.dark ? spec.a : spec.b}
             transparent
-            opacity={0.38}
+            opacity={colors.dark ? 0.38 : 0.26}
             side={THREE.DoubleSide}
             depthWrite={false}
           />

@@ -142,7 +142,7 @@ export function SlideDeck({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  return <main className="relative z-[2]">{children}</main>;
+  return <main className="relative z-[3]">{children}</main>;
 }
 
 /** A single full-height module. Content scrolls inside it when it overflows. */
