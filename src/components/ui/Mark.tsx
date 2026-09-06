@@ -29,15 +29,19 @@ export function Mark({ className, gradient = false }: { className?: string; grad
       <g
         fill="none"
         stroke={gradient ? `url(#${id})` : "currentColor"}
-        strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M11 51 L29 13" />
-        <path d="M29 13 L29 51" />
-        <path d="M17.6 40 L29 40" />
-        <path d="M29 31 L47 13" />
-        <path d="M29 31 L49 51" />
+        {/* the ligature sits in the lower two-thirds so the caret has air */}
+        <g strokeWidth="6">
+          <path d="M11 54 L29 22" />
+          <path d="M29 22 L29 54" />
+          <path d="M17.6 44.7 L29 44.7" />
+          <path d="M29 37.2 L47 22" />
+          <path d="M29 37.2 L49 54" />
+        </g>
+        {/* caret on the apex — lighter than the letterform, like an accent */}
+        <path strokeWidth="5" d="M23 17.5 L29 10.5 L35 17.5" />
       </g>
     </svg>
   );
