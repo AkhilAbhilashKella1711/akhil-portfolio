@@ -6,6 +6,7 @@ import { NAV, PERSON } from "@/data/content";
 import { goToSlide, slideStore } from "@/lib/slides";
 import { ThemeToggle } from "./ThemeToggle";
 import { Magnetic } from "./Magnetic";
+import { Mark } from "@/components/ui/Mark";
 import { cx } from "@/lib/utils";
 
 export function Nav() {
@@ -66,9 +67,7 @@ export function Nav() {
                 className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 style={{ background: "linear-gradient(135deg, var(--accent-1), var(--accent-2))" }}
               />
-              <span className="relative font-mono text-[11px] font-semibold tracking-tight transition-colors duration-500 group-hover:text-white">
-                AK
-              </span>
+              <Mark className="relative h-4 w-4 transition-colors duration-500 group-hover:text-white" />
             </span>
             <span className="hidden font-mono text-[11px] tracking-[0.14em] text-fg-muted sm:block">
               AKHIL ABHILASH K

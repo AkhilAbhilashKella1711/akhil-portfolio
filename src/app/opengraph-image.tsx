@@ -8,6 +8,8 @@ export const alt = `${PERSON.name} — ${PERSON.title} at ${PERSON.company}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const MARK = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTAiIHkxPSIxMCIgeDI9IjU0IiB5Mj0iNTQiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI3NUZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkZFNkQ2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNjA3MEIiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTExIDUxIEwyOSAxMyIvPjxwYXRoIGQ9Ik0yOSAxMyBMMjkgNTEiLz48cGF0aCBkPSJNMTcuNiA0MCBMMjkgNDAiLz4KICAgIDxwYXRoIGQ9Ik0yOSAzMSBMNDcgMTMiLz48cGF0aCBkPSJNMjkgMzEgTDQ5IDUxIi8+PC9nPjwvc3ZnPg==";
+
 export default function OG() {
   return new ImageResponse(
     (
@@ -35,8 +37,12 @@ export default function OG() {
             background: "radial-gradient(circle, rgba(139,117,255,0.55), rgba(47,230,214,0.10) 55%, transparent 70%)",
           }}
         />
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, color: "#848C9E" }}>
-          HYDERABAD, INDIA · PORTFOLIO
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          {/* the AK mark, inlined so the card stays a single static asset */}
+          <img src={MARK} width={64} height={64} alt="" />
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, color: "#848C9E" }}>
+            HYDERABAD, INDIA · PORTFOLIO
+          </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 112, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>
