@@ -133,6 +133,17 @@ body.is-locked { overflow: hidden; height: 100svh; }
   letter-spacing: -0.05em;
   font-weight: 600;
 }
+/* Preloader — the name starts on two lines and is pulled onto one. The row
+   reserves that second line the whole time, so nothing below it moves; the
+   padding (cancelled by matching negative margin) gives the exit mask room
+   for the ascenders, since the display line-height is under 1. */
+.pl-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.pl-name {
+  display: flex; align-items: baseline; gap: 0.24em; white-space: nowrap;
+  padding-block: 0.22em;
+  margin-block: -0.22em calc(0.9em - 0.22em);
+}
+
 .display-lg {
   font-size: clamp(2.6rem, 8vw, 7.5rem);
   line-height: 0.90;
