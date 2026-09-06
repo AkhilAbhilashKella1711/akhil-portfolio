@@ -86,7 +86,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     >
       <div data-pl-meta className="flex items-baseline justify-between mono-label">
         <span>{PERSON.location}</span>
-        <span>Portfolio · MMXXVI</span>
+        <span>Portfolio</span>
       </div>
 
       <div className="pl-row">
