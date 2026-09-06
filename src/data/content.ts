@@ -222,14 +222,16 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export type StackGroup = { name: string; note: string; items: { id?: string; label: string }[] };
+/** `key` marks a daily driver — rendered with the gradient ring. */
+export type StackItem = { id?: string; label: string; key?: boolean };
+export type StackGroup = { name: string; note: string; items: StackItem[] };
 
 export const STACK: StackGroup[] = [
   {
     name: "Languages & Interfaces",
     note: "What I write in",
     items: [
-      { id: "python", label: "Python" },
+      { id: "python", label: "Python", key: true },
       { id: "cplusplus", label: "C++" },
       { id: "typescript", label: "TypeScript" },
       { id: "javascript", label: "JavaScript" },
@@ -242,7 +244,7 @@ export const STACK: StackGroup[] = [
     name: "Backend & Services",
     note: "APIs, workers, microservices",
     items: [
-      { id: "fastapi", label: "FastAPI" },
+      { id: "fastapi", label: "FastAPI", key: true },
       { id: "pydantic", label: "Pydantic" },
       { id: "temporal", label: "Temporal" },
       { id: "celery", label: "Celery" },
@@ -256,19 +258,19 @@ export const STACK: StackGroup[] = [
     name: "Generative AI",
     note: "Orchestration, retrieval, guardrails",
     items: [
-      { id: "openai", label: "OpenAI" },
-      { id: "anthropic", label: "Anthropic" },
+      { id: "openai", label: "OpenAI", key: true },
+      { id: "anthropic", label: "Anthropic", key: true },
       { id: "gemini", label: "Gemini" },
       { id: "mistral", label: "Mistral" },
       { id: "openrouter", label: "OpenRouter" },
       { id: "huggingface", label: "Transformers" },
       { id: "ollama", label: "Ollama" },
-      { id: "langchain", label: "LangChain" },
+      { id: "langchain", label: "LangChain", key: true },
       { label: "LlamaIndex" },
       { label: "LiteLLM" },
       { label: "Groq" },
       { label: "Bedrock" },
-      { label: "MCP" },
+      { label: "MCP", key: true },
       { id: "pytorch", label: "PyTorch" },
       { id: "opencv", label: "OpenCV" },
     ],
@@ -277,9 +279,9 @@ export const STACK: StackGroup[] = [
     name: "Data & Storage",
     note: "Relational, document, graph, vector",
     items: [
-      { id: "mongodb", label: "MongoDB" },
+      { id: "mongodb", label: "MongoDB", key: true },
       { id: "postgresql", label: "PostgreSQL" },
-      { id: "neo4j", label: "Neo4j" },
+      { id: "neo4j", label: "Neo4j", key: true },
       { id: "qdrant", label: "Qdrant" },
       { id: "redis", label: "Redis" },
       { id: "elasticsearch", label: "Elasticsearch" },
@@ -291,7 +293,7 @@ export const STACK: StackGroup[] = [
     name: "Cloud & Observability",
     note: "Ship it, then watch it",
     items: [
-      { id: "docker", label: "Docker" },
+      { id: "docker", label: "Docker", key: true },
       { id: "kubernetes", label: "Kubernetes" },
       { id: "aws", label: "AWS" },
       { id: "azure", label: "Azure" },
@@ -299,7 +301,7 @@ export const STACK: StackGroup[] = [
       { id: "git", label: "Git" },
       { id: "github", label: "GitHub" },
       { id: "grafana", label: "Grafana" },
-      { label: "Langfuse" },
+      { label: "Langfuse", key: true },
       { id: "airflow", label: "Airflow" },
       { id: "sentry", label: "Sentry" },
       { id: "vercel", label: "Vercel" },

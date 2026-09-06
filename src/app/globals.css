@@ -594,6 +594,17 @@ html { scroll-snap-type: y mandatory; }
   transition: color 0.25s, border-color 0.25s;
 }
 .tg:hover { color: var(--fg); border-color: var(--line-strong); }
+/* Daily drivers wear a gradient ring: two backgrounds, one clipped to the
+   padding box for the fill and one to the border box for the ring itself. */
+.tg.is-key {
+  color: var(--fg);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(120deg, var(--accent-1), var(--accent-2)) border-box;
+}
+.tg.is-key svg { color: var(--accent-1); }
+.tg.is-key:hover { border-color: transparent; filter: brightness(1.12); }
 
 /* Recognition */
 .paper { border-radius: 16px; padding: 1.5rem 1.6rem 1.6rem; }
