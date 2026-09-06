@@ -13,13 +13,20 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
+    /**
+     * Lenis is kept only for eased programmatic `scrollTo` — SlideDeck owns
+     * the wheel. With `smoothWheel` on, Lenis scrolled the window from inside
+     * its own wheel handler, which raced our per-slide scrolling and let CSS
+     * snap jump to the next slide instead.
+     */
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1,
+      smoothWheel: false,
+      syncTouch: false,
       touchMultiplier: 1.6,
       lerp: 0.1,
+      prevent: (node) => node.hasAttribute?.("data-lenis-prevent") ?? false,
     });
 
     window.__lenis = lenis;

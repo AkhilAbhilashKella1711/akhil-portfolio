@@ -45,7 +45,7 @@ export function Systems() {
       </div>
 
       <Reveal>
-        <div ref={rail} onScroll={onScroll} className="sys-rail" data-rail>
+        <div ref={rail} onScroll={onScroll} className="sys-rail" data-rail data-lenis-prevent>
           {SYSTEMS.map((s) => (
             <article key={s.no} className="glass sys-card">
               <span className="sys-no mono-xs">

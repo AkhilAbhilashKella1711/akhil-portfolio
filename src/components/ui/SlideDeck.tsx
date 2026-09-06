@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { NAV } from "@/data/content";
-import { beatAt, currentIndex, goToSlide, slideStore } from "@/lib/slides";
+import { beatAt, currentIndex, goToSlide, slideEls, slideStore } from "@/lib/slides";
 import { prefersReducedMotion } from "@/lib/utils";
 import { cx } from "@/lib/utils";
 
@@ -26,6 +26,7 @@ export function SlideDeck({ children }: { children: React.ReactNode }) {
 
     const reduce = prefersReducedMotion();
     let cool = 0;
+    let railCool = 0;
     let history: { t: number; m: number }[] = [];
     let accum = 0;
     let accumT = 0;
@@ -57,27 +58,48 @@ export function SlideDeck({ children }: { children: React.ReactNode }) {
       if (Math.abs(e.deltaX) > Math.abs(dy)) return;
 
       const el = e.target instanceof Element ? e.target : null;
+      const now = performance.now();
 
+      // A horizontal rail (the systems cards) eats vertical wheel until it
+      // reaches its own end. It snaps card-to-card, so nudging it by the raw
+      // delta just gets pulled back to the nearest card — step a whole card.
       const rail = el?.closest<HTMLElement>("[data-rail]");
       if (rail) {
-        const canR = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 1;
+        const canR = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 2;
         const canL = rail.scrollLeft > 0;
         if ((dy > 0 && canR) || (dy < 0 && canL)) {
           e.preventDefault();
-          rail.scrollLeft += dy;
+          cool = now + 500;
+          accum = 0;
+          history = [];
+          if (now < railCool) return;
+          railCool = now + 420;
+          const card = rail.firstElementChild;
+          const gap = parseFloat(getComputedStyle(rail).columnGap) || 14;
+          const step = card ? card.getBoundingClientRect().width + gap : 360;
+          rail.scrollBy({ left: dy > 0 ? step : -step, behavior: "smooth" });
           return;
         }
       }
 
+      // A slide taller than the screen scrolls its own content first. We move
+      // it by hand: Lenis owns the wheel, so native scrolling never fires here.
       const inner = el?.closest<HTMLElement>("[data-slide-scroll]");
       if (inner) {
-        const canDown = inner.scrollTop + inner.clientHeight < inner.scrollHeight - 28;
+        const canDown = inner.scrollTop + inner.clientHeight < inner.scrollHeight - 2;
         const canUp = inner.scrollTop > 0;
-        if ((dy > 0 && canDown) || (dy < 0 && canUp)) return;
+        if ((dy > 0 && canDown) || (dy < 0 && canUp)) {
+          e.preventDefault();
+          inner.scrollTop += dy;
+          // Don't let the tail of this gesture fling us onto the next slide.
+          cool = now + 220;
+          accum = 0;
+          history = [];
+          return;
+        }
       }
 
       e.preventDefault();
-      const now = performance.now();
       if (now < cool) return;
       if (!isIntent(dy, now)) return;
       cool = now + 750;
@@ -91,14 +113,24 @@ export function SlideDeck({ children }: { children: React.ReactNode }) {
       if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
       const down = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
       const up = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
-      if (down) {
-        e.preventDefault();
-        goToSlide(currentIndex() + 1);
+      if (!down && !up) return;
+      e.preventDefault();
+
+      const inner = slideEls()[currentIndex()]?.querySelector<HTMLElement>("[data-slide-scroll]");
+      if (inner) {
+        const step = Math.round(inner.clientHeight * 0.8);
+        const canDown = inner.scrollTop + inner.clientHeight < inner.scrollHeight - 2;
+        const canUp = inner.scrollTop > 0;
+        if (down && canDown) {
+          inner.scrollBy({ top: step, behavior: "smooth" });
+          return;
+        }
+        if (up && canUp) {
+          inner.scrollBy({ top: -step, behavior: "smooth" });
+          return;
+        }
       }
-      if (up) {
-        e.preventDefault();
-        goToSlide(currentIndex() - 1);
-      }
+      goToSlide(currentIndex() + (down ? 1 : -1));
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
@@ -132,7 +164,7 @@ export function Slide({
 }) {
   return (
     <section id={id} className="slide">
-      <div className="slide-scroll" data-slide-scroll>
+      <div className="slide-scroll" data-slide-scroll data-lenis-prevent>
         <div className={cx(wide ? "slide-shell-wide" : "slide-shell", className)}>{children}</div>
       </div>
       {bleed && <div className="slide-bleed">{bleed}</div>}
