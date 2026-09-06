@@ -9,7 +9,7 @@ const FACTS: { k: string; v: React.ReactNode }[] = [
   { k: "Leads", v: <>Team AI — <b>8 engineers</b>, agentic and GenAI capability across the portfolio</> },
   { k: "Depth", v: <>Python · FastAPI · microservices · async workers · <b>graph + vector data</b></> },
   { k: "Degree", v: <>{EDUCATION.degree.replace("B.Tech, ", "B.Tech ")}, {EDUCATION.school} — <b>{EDUCATION.score}</b></> },
-  { k: "Also", v: <>Founder of <b>CodeMesh</b>; ships side systems under <b>AstraKratos</b></> },
+  { k: "Also", v: <>Founding engineer at <b>CodeMesh</b>; ships side systems under <b>AstraKratos</b></> },
   { k: "Open to", v: <span className="text-[var(--accent-2)]">Backend &amp; AI engineering roles — remote or {PERSON.location.split(",")[0]}</span> },
 ];
 

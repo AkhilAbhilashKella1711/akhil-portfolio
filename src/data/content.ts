@@ -133,7 +133,7 @@ export const PROJECTS: Project[] = [
     id: "codemesh",
     index: "01",
     name: "CodeMesh",
-    kind: "Developer tool · Founder",
+    kind: "Developer tool · Founding engineer",
     year: "2026",
     status: "Live",
     blurb: "Turns a code repository into a queryable knowledge graph so AI agents stop burning tokens reading files.",
