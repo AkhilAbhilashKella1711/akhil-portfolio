@@ -660,6 +660,17 @@ html { scroll-snap-type: y mandatory; }
 .contact-link:hover .contact-k { color: var(--accent-1); }
 .contact-v { font-size: 0.95rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contact-go { text-align: right; color: var(--fg-faint); transition: transform 0.3s, color 0.3s; }
+/* The résumé card wears the gradient ring — same treatment as a daily driver
+   in the stack, so the one card people are actually looking for stands out. */
+.contact-link.is-key {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(120deg, var(--accent-1), var(--accent-2)) border-box;
+}
+.contact-link.is-key .contact-k,
+.contact-link.is-key .contact-go { color: var(--accent-1); }
+.contact-link.is-key:hover { border-color: transparent; }
 .contact-link:hover .contact-go { transform: translateX(4px); color: var(--fg); }
 
 .foot {

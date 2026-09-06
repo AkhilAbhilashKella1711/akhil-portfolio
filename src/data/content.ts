@@ -12,6 +12,9 @@ export const PERSON = {
   github: "https://github.com/AkhilAbhilashKella1711",
   githubOrg: "https://github.com/AstraKratos",
   linkedin: "https://www.linkedin.com/in/kella-akhil-abhilash/",
+  /** Served from public/ — the repo IS the site, so the PDF ships with the deploy
+   *  and downloads from the portfolio's own domain rather than a GitHub URL. */
+  resume: "/akhil-abhilash-k-resume.pdf",
   tagline: "I build the systems that let AI agents actually do the work.",
   summary:
     "Software Development Engineer with 3+ years designing, building and scaling Python backend systems, FastAPI services, microservices and AI-driven automation platforms — from LLM orchestration and hybrid Graph + Vector RAG to multi-agent workflows running in production.",
