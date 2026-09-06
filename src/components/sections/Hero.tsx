@@ -68,7 +68,7 @@ export function Hero({ start }: { start: boolean }) {
           </span>
           <span className="stat-rule" aria-hidden />
           <span className="stat-line">
-            Leads a team of <em>8</em>
+            <em>Head of AI</em> at {PERSON.company}
           </span>
         </div>
 
