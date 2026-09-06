@@ -41,33 +41,63 @@ export const MANIFESTO = [
   "My work lives in that gap — turning proofs of concept into systems that hold: graph-modelled context, guarded tool calls, observable agent runs, and backends that stay fast when the workflow gets messy.",
 ];
 
-export const STATS = [
+/**
+ * The Signal slide. Each card names a system, says what is unusual about how it
+ * was built, and then gives the figure that shows it worked — a count on its own
+ * is not an achievement, and an achievement with nothing behind it is a claim.
+ *
+ * `value` takes a word where no number tells the story; a number animates up.
+ */
+export type Stat = {
+  value: number | string;
+  suffix?: string;
+  /** What was built. */
+  label: string;
+  /** The part that is not obvious. */
+  tech: string;
+  /** How you could check it. */
+  sub: string;
+};
+
+export const STATS: Stat[] = [
   {
     value: 95,
     suffix: "%",
-    label: "Fewer tokens per agent answer",
-    sub: "CodeMesh · published 98-question benchmark",
+    label: "CodeMesh — a code graph agents query over MCP",
+    tech: "Tree-sitter parse into symbols and call edges, re-parsed incrementally against Blake3 content manifests",
+    sub: `Fewer tokens for the same answer · 98-question benchmark · ${live.codemeshExtensionDownloads.toLocaleString("en-US")} editor installs`,
   },
   {
-    value: live.codemeshExtensionDownloads,
-    suffix: "",
-    label: "CodeMesh editor installs",
-    sub: `Open VSX · refreshed ${live.fetchedAt}`,
+    value: 8,
+    label: "Production systems on Wexa AI's agentic platform",
+    tech: "Intent-based connector framework, prompt-driven coworker generator, hybrid Graph + Vector RAG, guarded action selection",
+    sub: "Founding engineer · running in production · Head of AI to a team of 8",
   },
   {
-    value: live.tetherdNpmDownloads,
-    suffix: "",
-    label: "Tether installs from npm",
-    sub: "@astrakratos/tetherd",
+    value: "E2E",
+    label: "Tether — encrypted mirroring of live agent sessions",
+    tech: "Your password never reaches the relay; Ed25519 device keys; a server that holds ciphertext and can open none of it",
+    sub: `Open source · ${live.tetherdNpmDownloads.toLocaleString("en-US")} npm installs · one runtime dependency`,
   },
-  { value: 3, suffix: "+", label: "Years building backends", sub: "Python · FastAPI · microservices" },
   {
-    value: 4,
-    suffix: "",
-    label: "LLM providers behind one router",
-    sub: "Groq · Gemini · Cerebras · OpenRouter",
+    value: 70,
+    suffix: "%",
+    label: "Matrix — triage that barely touches a model",
+    tech: "People ranked by median reply latency in pure SQL; an LLM runs only on the genuinely ambiguous band",
+    sub: "Of mail dropped before any model call · 4 providers routed · 115 network-free tests",
   },
-  { value: 1, suffix: "", label: "IEEE publication", sub: "ICSCDS 2023 · peer reviewed" },
+  {
+    value: "Winner",
+    label: "Pulse — an autonomous AI product manager",
+    tech: "Voice agents that collect updates, surface blockers and drive Jira until they clear",
+    sub: "Product innovation hackathon, then a public Product Hunt launch",
+  },
+  {
+    value: "IEEE",
+    label: "Cursor control for people who cannot use a mouse",
+    tech: "Eye and mouth aspect ratios for clicks and scroll; a nose-in-circle dead zone for movement, on CPU",
+    sub: "Peer reviewed · ICSCDS 2023, Erode · pp. 849–856",
+  },
 ];
 
 export type Experience = {
