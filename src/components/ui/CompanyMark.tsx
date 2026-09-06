@@ -4,8 +4,12 @@ import { useState } from "react";
 import { cx } from "@/lib/utils";
 
 /**
- * Typographic company mark. Drop a real SVG at /public/logos/<slug>.svg and pass
- * `src` to swap the monogram for the actual logo — everything else stays put.
+ * Company mark. When `src` points at a real logo that logo IS the mark — the
+ * monogram is only a fallback for entries that have no artwork yet (or whose
+ * file 404s), so the two can never stack. The old version faded the monogram
+ * out on the image's `load` event, which never fires on a statically exported
+ * page: the browser has already finished the request by the time React
+ * hydrates and attaches the handler, so the letter stayed behind the logo.
  */
 export function CompanyMark({
   letter,
@@ -25,9 +29,8 @@ export function CompanyMark({
   accent?: string;
   className?: string;
 }) {
-  // The monogram is the floor. Once a real logo paints, it steps aside so the
-  // two never stack.
-  const [painted, setPainted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const showLogo = Boolean(src) && !failed;
 
   return (
     <span
@@ -46,7 +49,7 @@ export function CompanyMark({
         className="absolute inset-x-0 top-0 h-px"
         style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
       />
-      {!painted && (
+      {!showLogo && (
         <span
           className="relative font-display leading-none"
           style={{ fontSize: size * 0.46, color: accent }}
@@ -54,17 +57,13 @@ export function CompanyMark({
           {letter}
         </span>
       )}
-      {src && (
+      {showLogo && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt=""
-          className={cx("absolute inset-[16%] h-[68%] w-[68%] object-contain", mono && "logo-mono")}
-          onLoad={() => setPainted(true)}
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).style.display = "none";
-            setPainted(false);
-          }}
+          className={cx("absolute inset-[14%] h-[72%] w-[72%] object-contain", mono && "logo-mono")}
+          onError={() => setFailed(true)}
         />
       )}
     </span>
