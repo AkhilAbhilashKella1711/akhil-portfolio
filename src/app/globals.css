@@ -441,6 +441,17 @@ html { scroll-snap-type: y mandatory; }
   100% { transform: scaleY(1); opacity: 0; }
 }
 .slide-bleed { position: absolute; inset-inline: 0; bottom: 0; z-index: 3; }
+
+/* While a slide still has content below the fold its last few lines fade out,
+   so a tall slide on a phone reads as scrollable instead of as finished. The
+   mask fades the content itself rather than painting over the scene behind it. */
+.slide[data-more] .slide-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-more] .slide-scroll { -webkit-mask-image: none; mask-image: none; }
+}
 #intro .slide-scroll { padding-bottom: 5.25rem; }
 @media (max-width: 899px) {
   #intro .slide-scroll { padding-top: 28svh; padding-bottom: 7.5rem; }
@@ -615,10 +626,31 @@ html { scroll-snap-type: y mandatory; }
   width: 5px; height: 5px; border-radius: 999px; background: var(--accent-2);
 }
 .pj-bullets li:first-child::before { background: var(--accent-1); }
+/* Wide screens read the detail in the side pane, so the inline copy stays out
+   of the way. */
+.pj-inline { display: none; }
+
 @media (max-width: 899px) {
+  /* No cursor to hover with and no room for two columns: the list becomes an
+     accordion, and the pane content moves under the row it belongs to. */
   .pj-detail { display: none; }
-  .pj-row { cursor: default; background: var(--glass); border-color: var(--line); transform: none !important; }
+  .pj-row { background: var(--glass); border-color: var(--line); transform: none !important; }
+  .pj-row.is-on { border-color: color-mix(in srgb, var(--accent-1) 50%, var(--line)); }
   .pj-blurb { display: block; }
+  .pj-list { gap: 0.5rem; }
+  .pj-row.is-on + .pj-inline {
+    display: block;
+    padding: 0.2rem 1rem 1.1rem;
+    animation: pj-open 0.4s var(--ease-out-expo) both;
+  }
+  .pj-inline .pj-meta { display: none; }
+  .pj-inline .pj-title { display: none; }
+  .pj-inline .rec-head { display: none; }
+  .pj-inline .pj-detail-text { margin-top: 0.2rem; }
+}
+@keyframes pj-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Recognition reuses the Work list/detail pattern, with a mark on each row. */
@@ -703,4 +735,15 @@ html { scroll-snap-type: y mandatory; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-snap-type: none; }
   .wordmark .line > span { animation: none; }
+}
+
+/* Phone: buy back vertical space where it costs the least. */
+@media (max-width: 560px) {
+  .stat-card { padding: 1.05rem 1rem 1.15rem; }
+  .stat-tech { font-size: 0.78rem; margin-top: 0.35rem; }
+  .stat-label { margin-top: 0.65rem; }
+  .count-row { margin-top: 1.1rem; padding-top: 1rem; gap: 0.75rem 1rem; }
+  .count-num { font-size: 1.05rem; }
+  .contact-link { padding: 0.85rem 1rem; }
+  .sys-card { padding: 1.15rem 1.15rem 1.25rem; }
 }

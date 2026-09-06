@@ -146,6 +146,35 @@ export function SlideDeck({ children }: { children: React.ReactNode }) {
 }
 
 /** A single full-height module. Content scrolls inside it when it overflows. */
+/**
+ * Marks the slide `data-more` while its inner scroller still has content below
+ * the fold. A tall slide on a phone otherwise looks like it simply ends.
+ */
+function useMoreBelow() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sec = ref.current;
+    const sc = sec?.querySelector<HTMLElement>("[data-slide-scroll]");
+    if (!sec || !sc) return;
+
+    const sync = () => {
+      const more = sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4;
+      sec.toggleAttribute("data-more", more);
+    };
+    sync();
+
+    sc.addEventListener("scroll", sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    ro.observe(sc);
+    if (sc.firstElementChild) ro.observe(sc.firstElementChild);
+    return () => {
+      sc.removeEventListener("scroll", sync);
+      ro.disconnect();
+    };
+  }, []);
+  return ref;
+}
+
 export function Slide({
   id,
   children,
@@ -162,8 +191,10 @@ export function Slide({
   bleed?: React.ReactNode;
   className?: string;
 }) {
+  const ref = useMoreBelow();
+
   return (
-    <section id={id} className="slide">
+    <section id={id} ref={ref} className="slide">
       <div className="slide-scroll" data-slide-scroll data-lenis-prevent>
         <div className={cx(wide ? "slide-shell-wide" : "slide-shell", className)}>{children}</div>
       </div>

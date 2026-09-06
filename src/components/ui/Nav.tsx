@@ -148,6 +148,20 @@ export function Nav() {
             <span className="display-sm">{n.label}</span>
           </button>
         ))}
+
+        {/* The desktop bar has a standing CTA; the sheet replaces the whole bar,
+            so it needs its own or the call to action disappears on a phone. */}
+        <a
+          href={`mailto:${PERSON.email}`}
+          className="btn btn-solid mt-8 self-start"
+          style={{
+            transform: open ? "none" : "translateY(22px)",
+            opacity: open ? 1 : 0,
+            transition: `all 0.7s cubic-bezier(0.16,1,0.3,1) ${NAV.length * 0.05}s`,
+          }}
+        >
+          Get in touch <span aria-hidden>→</span>
+        </a>
       </div>
 
     </>
