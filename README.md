@@ -27,23 +27,11 @@ src/
 ## Run it
 
 ```bash
-npm install      # run this on your own machine — see the note below
+npm install
 npm run dev      # http://localhost:3000
 npm run build    # static export → ./out
 npm run lint
 ```
-
-> **`npm install` is machine-specific.** Tailwind v4 (via `lightningcss`) and
-> Next.js ship prebuilt native binaries per OS and CPU, so a `node_modules`
-> installed on one platform will not run on another — you'll see
-> `Cannot find module '../lightningcss.darwin-arm64.node'` or similar. If you
-> ever copy this project between machines, copy the source and re-run
-> `npm install` there; never copy `node_modules`. To recover:
->
-> ```bash
-> rm -rf node_modules .next
-> npm install
-> ```
 
 ## How the scene works
 
@@ -70,52 +58,71 @@ post-processing on weaker devices, and reduced-motion users get a still frame.
   (`wexa-ai.svg`, `revidd.svg`, `ieee.svg`, `iit-kanpur.svg`,
   `gmr-institute-of-technology.svg`). Same filename, any square SVG or PNG.
 
-## Deploying to your own domain
+## Publishing to your own domain
 
 `next.config.ts` sets `output: "export"`, so `npm run build` writes a fully
-static `./out` — no server, no Node runtime.
+static `./out` — no server, no Node runtime. `.github/workflows/deploy.yml`
+builds and publishes it to GitHub Pages on every push to `main`, and once a day
+so the install counts on the Signal slide stay current.
 
-**GitHub Pages**
+### 1. Set the domain — one edit
 
-1. Push this repo to GitHub.
-2. Add `.github/workflows/deploy.yml` (below), or build locally and push `out/`
-   to a `gh-pages` branch.
-3. Settings → Pages → Source: *GitHub Actions*.
-4. Settings → Pages → Custom domain → your domain → *Enforce HTTPS*.
-5. DNS: apex → four `A` records `185.199.108.153`, `185.199.109.153`,
-   `185.199.110.153`, `185.199.111.153`; `www` → `CNAME` to
-   `<username>.github.io`.
+`src/data/site.json` is the only place the live domain is written:
 
-```yaml
-# .github/workflows/deploy.yml
-name: Deploy
-on:
-  push: { branches: [main] }
-permissions: { contents: read, pages: write, id-token: write }
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: out }
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: github-pages
-    steps:
-      - uses: actions/deploy-pages@v4
+```json
+{ "url": "https://your-domain.com" }
 ```
+
+Everything derives from it: `metadataBase` (so the OG card and canonical URL
+resolve), `sitemap.xml`, `robots.txt`, and `public/CNAME` — which the prebuild
+script writes for you. That last one matters: **GitHub Pages clears a custom
+domain on every Actions deploy unless a CNAME file is inside the uploaded
+artifact.** Without it the site reverts to `*.github.io` each time.
+
+### 2. Push the repo
+
+```bash
+git remote add origin git@github.com:<you>/<repo>.git
+git push -u origin main
+```
+
+### 3. Turn on Pages
+
+Settings → Pages → **Source: GitHub Actions**. The first run takes a couple of
+minutes. Then Settings → Pages → **Custom domain** → your domain → wait for the
+check to pass → tick **Enforce HTTPS**.
+
+### 4. DNS
+
+Apex (`your-domain.com`) — four `A` records:
+
+```
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+…and, if you want `www` to work too, a `CNAME` for `www` → `<you>.github.io`.
+
+Propagation is usually minutes but can take up to an hour. The HTTPS
+certificate is issued by GitHub after the DNS check passes — if *Enforce HTTPS*
+is greyed out, the check has not completed yet.
+
+### Before you push
+
+- Put the résumé PDF at `public/akhil-abhilash-k-resume.pdf`, or the Contact
+  slide's download 404s (see `public/RESUME.md`).
+- The repo is public, so the phone number in `src/data/content.ts` is public in
+  two places rather than one.
+
 
 Vercel, Netlify and Cloudflare Pages all work with zero config — point them at
 the repo and they pick up the Next.js build.
 
 ## Before you publish
 
-The figures on the Signal slide (3+ years, 8 engineers, 25% lift, 1,296
-contributions, 7+ providers) came from earlier drafts — check they're current.
+The Signal slide's figures are sourced now — the CodeMesh benchmark is
+published, and the two install counts are re-fetched from Open VSX and npm by
+`scripts/fetch-live.mjs` before every build. The two that are yours to stand
+behind are **3+ years** and **a team of 8**.

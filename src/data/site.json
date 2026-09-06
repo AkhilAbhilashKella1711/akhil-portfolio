@@ -1,0 +1,4 @@
+{
+  "url": "https://REPLACE-ME.com",
+  "_": "The one place the live domain is written. Set it to your apex domain, no trailing slash. layout.tsx, the sitemap, robots.txt and public/CNAME are all derived from it, so nothing else needs editing."
+}

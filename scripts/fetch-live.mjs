@@ -11,6 +11,22 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 
+/**
+ * GitHub Pages resets a custom domain on every Actions deploy unless a CNAME
+ * file is part of the uploaded artifact. public/ is copied into out/, so this
+ * writes it from the one place the domain is configured.
+ */
+async function writeCname() {
+  const { url } = JSON.parse(await readFile(new URL("../src/data/site.json", import.meta.url), "utf8"));
+  const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (host.includes("REPLACE-ME")) {
+    console.warn("  CNAME: skipped — set the domain in src/data/site.json");
+    return;
+  }
+  await writeFile(new URL("../public/CNAME", import.meta.url), `${host}\n`);
+  console.log(`  CNAME: ${host}`);
+}
+
 const OUT = new URL("../src/data/live.json", import.meta.url);
 
 const SOURCES = {
@@ -63,5 +79,6 @@ await Promise.all(
   }),
 );
 
+await writeCname();
 await writeFile(OUT, `${JSON.stringify(next, null, 2)}\n`);
 console.log(failures ? `live.json written with ${failures} source(s) stale` : "live.json written");
