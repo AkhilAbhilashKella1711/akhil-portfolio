@@ -27,11 +27,23 @@ src/
 ## Run it
 
 ```bash
-npm install
+npm install      # run this on your own machine — see the note below
 npm run dev      # http://localhost:3000
 npm run build    # static export → ./out
 npm run lint
 ```
+
+> **`npm install` is machine-specific.** Tailwind v4 (via `lightningcss`) and
+> Next.js ship prebuilt native binaries per OS and CPU, so a `node_modules`
+> installed on one platform will not run on another — you'll see
+> `Cannot find module '../lightningcss.darwin-arm64.node'` or similar. If you
+> ever copy this project between machines, copy the source and re-run
+> `npm install` there; never copy `node_modules`. To recover:
+>
+> ```bash
+> rm -rf node_modules .next
+> npm install
+> ```
 
 ## How the scene works
 
