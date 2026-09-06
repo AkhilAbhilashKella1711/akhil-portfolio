@@ -87,10 +87,10 @@ export const STATS: Stat[] = [
   {
     value: 70,
     suffix: "%",
-    unit: "of mail never seen by a model",
-    label: "Matrix — triage that barely touches a model",
-    tech: "People ranked by median reply latency in pure SQL; an LLM runs only on the genuinely ambiguous band",
-    sub: "Dropped by rules before any model call ever happens",
+    unit: "triaged at zero model cost",
+    label: "Matrix — a morning brief built from your own inbox",
+    tech: "People ranked by median reply latency in pure SQL, so the ranking is deterministic, instant and explainable",
+    sub: "The model is reserved for the genuinely ambiguous cases",
   },
 ];
 
