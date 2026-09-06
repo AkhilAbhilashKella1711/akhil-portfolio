@@ -419,7 +419,7 @@ html { scroll-snap-type: y mandatory; }
   55% { transform: scaleY(1); }
   100% { transform: scaleY(1); opacity: 0; }
 }
-.hero-ticker { position: absolute; inset-inline: 0; bottom: 0; z-index: 3; }
+.slide-bleed { position: absolute; inset-inline: 0; bottom: 0; z-index: 3; }
 #intro .slide-scroll { padding-bottom: 5.25rem; }
 @media (max-width: 899px) {
   #intro .slide-scroll { padding-top: 28svh; padding-bottom: 7.5rem; }

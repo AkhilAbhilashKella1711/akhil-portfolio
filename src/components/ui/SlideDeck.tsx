@@ -118,12 +118,16 @@ export function Slide({
   id,
   children,
   wide = false,
+  bleed,
   className,
 }: {
   id: string;
   children: React.ReactNode;
   /** Let the content bleed to the right edge (used by the systems rail). */
   wide?: boolean;
+  /** Edge-to-edge content pinned to the bottom of the slide, outside the
+   *  text column — the hero ticker, which must span the whole viewport. */
+  bleed?: React.ReactNode;
   className?: string;
 }) {
   return (
@@ -131,6 +135,7 @@ export function Slide({
       <div className="slide-scroll" data-slide-scroll>
         <div className={cx(wide ? "slide-shell-wide" : "slide-shell", className)}>{children}</div>
       </div>
+      {bleed && <div className="slide-bleed">{bleed}</div>}
     </section>
   );
 }

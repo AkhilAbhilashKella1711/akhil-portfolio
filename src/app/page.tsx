@@ -40,11 +40,8 @@ export default function Home() {
       <SlideIndex />
 
       <SlideDeck>
-        <Slide id="intro" className="relative">
+        <Slide id="intro" bleed={<Ticker />}>
           <Hero start={started} />
-          <div className="hero-ticker">
-            <Ticker />
-          </div>
         </Slide>
 
         <Slide id="signal">
