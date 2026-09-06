@@ -367,6 +367,7 @@ export const AWARDS: Award[] = [
     fullTitle:
       "Facial Landmark-Based Cursor Control and Speech-to-Text System for Paralyzed Individuals",
     org: "IEEE",
+    logoSrc: "/logos/ieee.png",
     detail:
       "Facial Landmark-Based Cursor Control and Speech-to-Text System for Paralyzed Individuals.",
     long:
@@ -385,6 +386,7 @@ export const AWARDS: Award[] = [
     kind: "hackathon · finalist",
     title: "Smart India Hackathon Finalist",
     org: "IIT Kanpur",
+    logoSrc: "/logos/sih.png",
     detail: "Finalist among thousands of teams with an intelligent transportation system.",
     long:
       "An intelligent transportation system that detects overloaded vehicles on the road, paired with an energy-generating speed breaker that converts the kinetic energy of passing vehicles into electricity. It reached the national finals of Smart India Hackathon 2022 among thousands of competing teams.",
