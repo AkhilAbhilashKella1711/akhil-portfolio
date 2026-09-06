@@ -392,11 +392,12 @@ html { scroll-snap-type: y mandatory; }
 .wordmark .line { display: block; overflow: hidden; }
 .wordmark .line > span {
   display: block; white-space: nowrap;
-  font-size: var(--name, clamp(2.1rem, 5.8vw, 4.8rem));
+  /* One line, always. The clamp fits it at every width we care about; the
+     fit-to-width pass in Hero is the backstop if a font renders wider. */
+  font-size: var(--name, clamp(1.9rem, 8.4vw, 6.6rem));
   font-weight: 600; letter-spacing: -0.042em; line-height: 1;
   animation: focus-in 1.2s var(--ease-out-expo) both;
 }
-.wordmark .line:nth-child(2) > span { animation-delay: 0.12s; }
 @keyframes focus-in {
   from { opacity: 0.4; filter: blur(12px); transform: translateY(12px); }
   to   { opacity: 1;   filter: blur(0);    transform: none; }

@@ -48,11 +48,8 @@ export function Hero({ start }: { start: boolean }) {
 
       <h1 ref={name} className="wordmark" data-lit={lit || undefined}>
         <span data-line className="line">
-          <span>{PERSON.firstName}</span>
-        </span>
-        <span data-line className="line">
           <span>
-            Abhilash <em className="accent-text not-italic">K</em>
+            {PERSON.firstName} Abhilash <em className="accent-text not-italic">K</em>
           </span>
         </span>
       </h1>
