@@ -422,8 +422,6 @@ html { scroll-snap-type: y mandatory; }
   margin-top: clamp(1.3rem, 2.6vh, 1.9rem);
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.15rem;
 }
-.stat-rule { width: 1px; align-self: stretch; background: var(--line-strong); }
-@media (max-width: 560px) { .stat-rule { display: none; } }
 
 .stat-line { font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; }
 .stat-line em { font-style: normal; color: var(--accent-1); }

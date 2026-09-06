@@ -61,14 +61,10 @@ export function Hero({ start }: { start: boolean }) {
           three. <span className="text-[var(--accent-2)]">Python and FastAPI in production</span>.
         </p>
 
-        {/* Kept in the text column: out on the right they sat over the planet. */}
+        {/* Kept in the text column: out on the right this sat over the planet. */}
         <div className="hero-stats">
           <span className="stat-line">
             <em>3+ years</em> in production
-          </span>
-          <span className="stat-rule" aria-hidden />
-          <span className="stat-line">
-            <em>Head of AI</em> at {PERSON.company}
           </span>
         </div>
 
