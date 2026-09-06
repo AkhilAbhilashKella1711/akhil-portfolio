@@ -580,6 +580,17 @@ html { scroll-snap-type: y mandatory; }
   .pj-blurb { display: block; }
 }
 
+/* Recognition reuses the Work list/detail pattern, with a mark on each row. */
+.rec-row { display: flex; align-items: flex-start; gap: 0.7rem; }
+.rec-row .pj-name { line-height: 1.25; }
+.rec-head { display: flex; align-items: center; gap: 0.7rem; }
+.rec-head .pj-meta { margin: 0; }
+.rec-title {
+  font-size: clamp(1.12rem, 1.85vw, 1.5rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
 /* Stack */
 .stack-table { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .stack-row {
@@ -611,17 +622,6 @@ html { scroll-snap-type: y mandatory; }
 .logo-mono { filter: none; }
 .light .logo-mono, :root:not(.dark) .logo-mono { filter: invert(1); }
 .tg.is-key:hover { border-color: transparent; filter: brightness(1.12); }
-
-/* Recognition */
-.paper { border-radius: 16px; padding: 1.5rem 1.6rem 1.6rem; }
-.paper-title { margin-top: 0.75rem; font-size: clamp(1.05rem, 1.7vw, 1.3rem); font-weight: 600; letter-spacing: -0.024em; line-height: 1.26; }
-.paper-body { margin-top: 0.85rem; font-size: 0.9rem; line-height: 1.6; color: var(--fg-soft); max-width: 54ch; }
-.award {
-  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 1rem;
-  padding: 0.95rem 1.15rem; border-radius: 12px; align-items: start;
-}
-.award-title { font-size: 0.92rem; font-weight: 600; letter-spacing: -0.014em; line-height: 1.35; margin-top: 0.15rem; }
-.award-body { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.5; color: var(--fg-muted); }
 
 /* Contact */
 .contact-title {

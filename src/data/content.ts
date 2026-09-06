@@ -322,34 +322,78 @@ export const TICKER = [
   "react", "temporal", "kafka", "postgresql", "huggingface", "linux",
 ];
 
-export type Award = { year: string; title: string; org: string; detail: string; brandId?: string;
-  logoSrc?: string; logoMono?: boolean };
+export type Award = {
+  year: string;
+  /** Short lowercase category shown above the title in the list. */
+  kind: string;
+  title: string;
+  /** Longer heading for the detail pane, when the list title is a short label. */
+  fullTitle?: string;
+  org: string;
+  /** One line in the list. */
+  detail: string;
+  /** The pane body. */
+  long: string;
+  bullets: string[];
+  note?: string;
+  brandId?: string;
+  logoSrc?: string;
+  logoMono?: boolean;
+};
 
 export const AWARDS: Award[] = [
   {
     year: "2025",
+    kind: "hackathon · winner",
     title: "Winner — Product Innovation Hackathon",
     org: "Wexa AI",
     logoSrc: "/logos/wexa-ai.png",
     logoMono: true,
-    detail:
-      "Ideated and built Pulse, an autonomous AI product manager, then took it from hackathon demo to a public Product Hunt launch with hundreds of early users.",
+    detail: "Built Pulse, an autonomous AI product manager, and took it from demo to public launch.",
+    long:
+      "Pulse is an autonomous AI product manager. It won Wexa AI's internal product innovation hackathon — and rather than stopping at the demo, I took it to a public Product Hunt launch, where it picked up hundreds of early users.",
+    bullets: [
+      "Autonomous AI product manager",
+      "Won Wexa AI's internal product hackathon",
+      "Carried past the demo into a public launch",
+      "Hundreds of early users on Product Hunt",
+    ],
     brandId: "producthunt",
   },
   {
     year: "2023",
+    kind: "publication",
     title: "IEEE Publication",
+    fullTitle:
+      "Facial Landmark-Based Cursor Control and Speech-to-Text System for Paralyzed Individuals",
     org: "IEEE",
     detail:
-      "Facial Landmark-Based Cursor Control and Speech-to-Text System for Paralyzed Individuals — a deep-learning HCI system for gaze-driven computer control.",
+      "Facial Landmark-Based Cursor Control and Speech-to-Text System for Paralyzed Individuals.",
+    long:
+      "A human–computer interaction system built for people who cannot use their hands: eye-gaze tracking and facial landmarks drive the cursor, OpenCV handles real-time eye and face detection, facial movement becomes cursor motion and click events, and integrated speech-to-text completes the loop.",
+    bullets: [
+      "Eye-gaze tracking drives the cursor",
+      "OpenCV for real-time eye and face detection",
+      "Facial movement becomes motion and clicks",
+      "Integrated speech-to-text closes the loop",
+    ],
+    note: "Accessibility research, carried out during B.Tech at GMR Institute of Technology.",
     brandId: "ieee",
   },
   {
     year: "2022",
+    kind: "hackathon · finalist",
     title: "Smart India Hackathon Finalist",
     org: "IIT Kanpur",
-    detail:
-      "Finalist among thousands of teams. Built an intelligent transportation system detecting overloaded vehicles, plus an energy-generating speed breaker converting vehicle kinetic energy into electricity.",
+    detail: "Finalist among thousands of teams with an intelligent transportation system.",
+    long:
+      "An intelligent transportation system that detects overloaded vehicles on the road, paired with an energy-generating speed breaker that converts the kinetic energy of passing vehicles into electricity. It reached the national finals of Smart India Hackathon 2022 among thousands of competing teams.",
+    bullets: [
+      "Detects overloaded vehicles in live traffic",
+      "Energy-generating speed breaker",
+      "Vehicle kinetic energy becomes electricity",
+      "National finals, among thousands of teams",
+    ],
   },
 ];
 
