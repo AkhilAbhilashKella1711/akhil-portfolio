@@ -80,6 +80,12 @@ export function Recognition() {
                 </ul>
 
                 {a.note && <p className="mono-xs mt-5 text-fg-faint">{a.note}</p>}
+
+                {a.href && (
+                  <a href={a.href} target="_blank" rel="noopener noreferrer" className="btn mt-5">
+                    {a.hrefLabel ?? "Open"} <span aria-hidden>↗</span>
+                  </a>
+                )}
               </div>
             ))}
           </div>

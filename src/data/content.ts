@@ -1,3 +1,5 @@
+import live from "./live.json";
+
 export const PERSON = {
   name: "Akhil Abhilash K",
   firstName: "Akhil",
@@ -40,10 +42,32 @@ export const MANIFESTO = [
 ];
 
 export const STATS = [
+  {
+    value: 95,
+    suffix: "%",
+    label: "Fewer tokens per agent answer",
+    sub: "CodeMesh · published 98-question benchmark",
+  },
+  {
+    value: live.codemeshExtensionDownloads,
+    suffix: "",
+    label: "CodeMesh editor installs",
+    sub: `Open VSX · refreshed ${live.fetchedAt}`,
+  },
+  {
+    value: live.tetherdNpmDownloads,
+    suffix: "",
+    label: "Tether installs from npm",
+    sub: "@astrakratos/tetherd",
+  },
   { value: 3, suffix: "+", label: "Years building backends", sub: "Python · FastAPI · microservices" },
-  { value: 8, suffix: "", label: "Engineers led as Head of AI", sub: "Cross-functional Team AI at Wexa" },
-  { value: 25, suffix: "%", label: "Scalability & performance lift", sub: "LLM workflow + service optimisation" },
-  { value: 1, suffix: "", label: "IEEE publication", sub: "Accessibility HCI research" },
+  {
+    value: 4,
+    suffix: "",
+    label: "LLM providers behind one router",
+    sub: "Groq · Gemini · Cerebras · OpenRouter",
+  },
+  { value: 1, suffix: "", label: "IEEE publication", sub: "ICSCDS 2023 · peer reviewed" },
 ];
 
 export type Experience = {
@@ -91,7 +115,7 @@ export const EXPERIENCE: Experience[] = [
       "Lifted product scalability and performance by 25% via LLM workflow optimisation, microservice work and architecture decisions.",
       "Improved production stability and debugging workflows with Grafana and Langfuse observability.",
     ],
-    stack: ["python", "fastapi", "mongodb", "neo4j", "docker", "kubernetes", "aws", "grafana", "anthropic", "openai"],
+    stack: ["python", "fastapi", "langchain", "mongodb", "neo4j", "redis", "docker", "kubernetes", "aws", "grafana", "anthropic", "openai"],
   },
   {
     company: "Revidd",
@@ -141,12 +165,12 @@ export const PROJECTS: Project[] = [
     status: "Live",
     blurb: "Turns a code repository into a queryable knowledge graph so AI agents stop burning tokens reading files.",
     detail:
-      "A CLI, MCP server and web UI that ingest a repo into an ontology-aware graph. Agents query relationships instead of grepping the filesystem — the same answer for a fraction of the context window.",
+      "Tree-sitter parses the repo into a graph of symbols, call edges and imports, served to agents over MCP. They query relationships instead of grepping the filesystem — the same answer for a fraction of the context window. Ships as a CLI and an editor extension.",
     bullets: [
-      "Repo → ontology → graph ingestion pipeline with an incremental queue",
-      "MCP server so Claude Code, Cursor and Codex query the graph natively",
-      "Benchmarked against filesystem-based agent retrieval on token cost and answer quality",
-      "Full deployment story: containers, runbooks, Slack notifications, prod monitoring",
+      "Tree-sitter parse into a symbol and call-edge graph, re-parsed incrementally against Blake3 content manifests",
+      "MCP server so Claude Code, Cursor, Codex and VS Code query the graph natively",
+      "Published benchmark: 98 questions, 25.3M → 1.2M tokens and $23.67 → $1.65, at 76.5% fully correct",
+      "Ships as an npm CLI with per-platform binaries and an editor extension; OAuth 2.1 + PKCE, read-only by construction",
     ],
     stack: ["python", "fastapi", "neo4j", "mongodb", "docker", "kubernetes", "nextjs", "anthropic"],
     accent: "var(--accent-1)",
@@ -162,20 +186,42 @@ export const PROJECTS: Project[] = [
     status: "Open source",
     blurb: "Mirror your local AI coding sessions to a web UI — watch them, answer their prompts, steer them from anywhere.",
     detail:
-      "Claude Code, Cursor and Codex sessions streamed to the browser, end-to-end encrypted. Approve a tool call from your phone while the run continues on your desk.",
+      "Claude Code, Cursor and Codex sessions streamed to the browser, end to end encrypted. Approve a tool call from your phone while the run continues on your desk. The relay in the middle is deliberately blind — it stores ciphertext and routing metadata, and can open neither.",
     bullets: [
-      "End-to-end encrypted session mirroring between local agent and browser",
-      "Two-way control — answer prompts and redirect a run remotely",
-      "Works across Claude Code, Cursor and Codex sessions",
+      "Your password never reaches the server: the browser derives an auth hash to send and a wrap key it keeps, and the wrap key seals the account key into a blob the relay stores but cannot open",
+      "Ed25519 device keys authenticate machines independently of browser sessions, so signing out of a tab never disconnects a machine",
+      "A daemon with zero third-party dependencies; one for the whole project, and no build step in the web client",
+      "Installs across launchd, systemd user units and Task Scheduler; published to npm as @astrakratos/tetherd",
     ],
-    stack: ["javascript", "nextjs", "docker", "vercel"],
+    stack: ["javascript", "linux", "github"],
     accent: "var(--accent-2)",
     href: "https://github.com/AstraKratos/tether",
     hrefLabel: "github.com/AstraKratos/tether",
   },
   {
-    id: "pulse",
+    id: "matrix",
     index: "03",
+    name: "Matrix",
+    kind: "Open source · AstraKratos",
+    year: "2026",
+    status: "In development",
+    blurb: "A personal secretary built from your own digital footprint — Gmail, Calendar and Slack in; a morning brief, a priority queue and reply drafts out.",
+    detail:
+      "The ranking is the whole idea. How fast you have historically replied to someone is the strongest available measure of who matters to you, and it comes free from timestamps — so no model is involved in deciding who is important. The models only run where the answer is genuinely ambiguous.",
+    bullets: [
+      "People graph in pure SQL: median reply latency per contact, scored 0–100, no model in the loop",
+      "Three-stage cascade — rules drop ~70% of mail, a transparent weighted score next, an LLM only on the ambiguous middle band",
+      "Provider router across Groq, Gemini, Cerebras and OpenRouter, picked per task on reliability, schema compliance and latency",
+      "PII redacted to stable placeholders before any cloud call; 115 tests that run with no network and a mock-LLM path",
+    ],
+    stack: ["typescript", "postgresql", "gemini", "openrouter"],
+    accent: "var(--accent-2)",
+    href: "https://github.com/AstraKratos/matrix",
+    hrefLabel: "github.com/AstraKratos/matrix",
+  },
+  {
+    id: "pulse",
+    index: "04",
     name: "Pulse",
     kind: "Product · Hackathon winner",
     year: "2025",
@@ -193,8 +239,29 @@ export const PROJECTS: Project[] = [
     accent: "var(--accent-3)",
   },
   {
+    id: "voice-agent",
+    index: "05",
+    name: "Realtime Voice Calling Agent",
+    kind: "Prototype · Voice AI",
+    year: "2025",
+    status: "Prototype",
+    blurb: "AI phone calls in both directions — Twilio carries the audio, the model holds the conversation.",
+    detail:
+      "Twilio Media Streams bridged straight to the OpenAI Realtime API: speech to speech, with no transcribe → think → synthesise chain in between. Every hop in that chain is latency a caller can hear, so there are no hops.",
+    bullets: [
+      "Twilio Media Streams bridged to the OpenAI Realtime API over WebSockets",
+      "Speech-to-speech rather than a chained STT → LLM → TTS pipeline, chosen for call latency",
+      "Concurrent call state with live transcripts and expiry, steered per call by a plain-text brief",
+      "In-call actions — end, transfer — driven by model function calling",
+    ],
+    stack: ["python", "openai"],
+    accent: "var(--accent-3)",
+    href: "https://github.com/AkhilAbhilashKella1711/Pipecat-AI-Voice-Calling-App",
+    hrefLabel: "View on GitHub",
+  },
+  {
     id: "cursor-control",
-    index: "04",
+    index: "06",
     name: "Cursor Control for Paralyzed Individuals",
     kind: "Research · IEEE publication",
     year: "2023",
@@ -209,10 +276,12 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["python", "opencv", "pytorch", "ieee"],
     accent: "var(--accent-2)",
+    href: "https://ieeexplore.ieee.org/document/10104936/",
+    hrefLabel: "Read on IEEE Xplore",
   },
   {
     id: "attendance",
-    index: "05",
+    index: "07",
     name: "Smart Attendance System",
     kind: "Computer vision",
     year: "2022",
@@ -339,6 +408,8 @@ export type Award = {
   long: string;
   bullets: string[];
   note?: string;
+  href?: string;
+  hrefLabel?: string;
   brandId?: string;
   logoSrc?: string;
   logoMono?: boolean;
@@ -381,7 +452,9 @@ export const AWARDS: Award[] = [
       "Facial movement becomes motion and clicks",
       "Integrated speech-to-text closes the loop",
     ],
-    note: "Accessibility research, carried out during B.Tech at GMR Institute of Technology.",
+    note: "ICSCDS 2023, Erode, pp. 849–856 · DOI 10.1109/ICSCDS56580.2023.10104936. Accessibility research, carried out during B.Tech at GMR Institute of Technology.",
+    href: "https://ieeexplore.ieee.org/document/10104936/",
+    hrefLabel: "IEEE Xplore",
     brandId: "ieee",
   },
   {
