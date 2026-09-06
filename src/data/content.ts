@@ -65,39 +65,40 @@ export const STATS: Stat[] = [
     suffix: "%",
     label: "CodeMesh — a code graph agents query over MCP",
     tech: "Tree-sitter parse into symbols and call edges, re-parsed incrementally against Blake3 content manifests",
-    sub: `Fewer tokens for the same answer · 98-question benchmark · ${live.codemeshExtensionDownloads.toLocaleString("en-US")} editor installs`,
+    sub: "Fewer tokens for the same answer, measured on a public repo",
   },
   {
     value: 8,
     label: "Production systems on Wexa AI's agentic platform",
     tech: "Intent-based connector framework, prompt-driven coworker generator, hybrid Graph + Vector RAG, guarded action selection",
-    sub: "Founding engineer · running in production · Head of AI to a team of 8",
+    sub: "Founding engineer · running in production · Head of AI",
   },
   {
     value: "E2E",
     label: "Tether — encrypted mirroring of live agent sessions",
     tech: "Your password never reaches the relay; Ed25519 device keys; a server that holds ciphertext and can open none of it",
-    sub: `Open source · ${live.tetherdNpmDownloads.toLocaleString("en-US")} npm installs · one runtime dependency`,
+    sub: "Open source · one runtime dependency, and no build step",
   },
   {
     value: 70,
     suffix: "%",
     label: "Matrix — triage that barely touches a model",
     tech: "People ranked by median reply latency in pure SQL; an LLM runs only on the genuinely ambiguous band",
-    sub: "Of mail dropped before any model call · 4 providers routed · 115 network-free tests",
+    sub: "Of mail dropped before any model call ever happens",
   },
-  {
-    value: "Winner",
-    label: "Pulse — an autonomous AI product manager",
-    tech: "Voice agents that collect updates, surface blockers and drive Jira until they clear",
-    sub: "Product innovation hackathon, then a public Product Hunt launch",
-  },
-  {
-    value: "IEEE",
-    label: "Cursor control for people who cannot use a mouse",
-    tech: "Eye and mouth aspect ratios for clicks and scroll; a nose-in-circle dead zone for movement, on CPU",
-    sub: "Peer reviewed · ICSCDS 2023, Erode · pp. 849–856",
-  },
+];
+
+/**
+ * The bare numbers, under the cards. Two are re-fetched from Open VSX and npm
+ * before every build (see scripts/fetch-live.mjs); the rest are fixed facts.
+ */
+export const COUNTS: { value: string; label: string }[] = [
+  { value: "3+", label: "Years building backends" },
+  { value: live.codemeshExtensionDownloads.toLocaleString("en-US"), label: "CodeMesh editor installs" },
+  { value: live.tetherdNpmDownloads.toLocaleString("en-US"), label: "Tether installs from npm" },
+  { value: "98", label: "Questions in the benchmark" },
+  { value: "115", label: "Tests that need no network" },
+  { value: "4", label: "LLM providers routed" },
 ];
 
 export type Experience = {

@@ -474,6 +474,21 @@ html { scroll-snap-type: y mandatory; }
 .stat-label { display: block; margin-top: 0.85rem; font-size: 0.88rem; font-weight: 500; line-height: 1.4; color: var(--fg); letter-spacing: -0.012em; }
 .stat-tech { display: block; margin-top: 0.45rem; font-size: 0.8rem; line-height: 1.5; color: var(--fg-muted); }
 
+/* The bare scoreboard under the cards — no border, just a rule between, so it
+   reads as a footnote to the cards rather than six more of them. */
+.count-row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.4rem; margin-top: 1.5rem;
+  padding-top: 1.2rem; border-top: 1px solid var(--line);
+}
+@media (min-width: 620px) { .count-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .count-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.count-num {
+  display: block; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg);
+}
+.count-label { display: block; margin-top: 0.4rem; color: var(--fg-faint); line-height: 1.4; }
+
 /* Approach */
 .pull-quote {
   font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600;
