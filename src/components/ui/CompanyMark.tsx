@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { cx } from "@/lib/utils";
 
 /**
@@ -10,6 +11,7 @@ export function CompanyMark({
   letter,
   name,
   src,
+  mono = false,
   size = 56,
   accent = "var(--accent-1)",
   className,
@@ -17,10 +19,16 @@ export function CompanyMark({
   letter: string;
   name: string;
   src?: string;
+  /** White single-colour artwork — inverted so it reads on a light ground. */
+  mono?: boolean;
   size?: number;
   accent?: string;
   className?: string;
 }) {
+  // The monogram is the floor. Once a real logo paints, it steps aside so the
+  // two never stack.
+  const [painted, setPainted] = useState(false);
+
   return (
     <span
       className={cx(
@@ -38,20 +46,25 @@ export function CompanyMark({
         className="absolute inset-x-0 top-0 h-px"
         style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
       />
-      {/* The monogram is the floor: a missing logo file simply never paints. */}
-      <span
-        className="relative font-display leading-none"
-        style={{ fontSize: size * 0.46, color: accent }}
-      >
-        {letter}
-      </span>
+      {!painted && (
+        <span
+          className="relative font-display leading-none"
+          style={{ fontSize: size * 0.46, color: accent }}
+        >
+          {letter}
+        </span>
+      )}
       {src && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt=""
-          className="absolute inset-[22%] h-[56%] w-[56%] object-contain"
-          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+          className={cx("absolute inset-[16%] h-[68%] w-[68%] object-contain", mono && "logo-mono")}
+          onLoad={() => setPainted(true)}
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = "none";
+            setPainted(false);
+          }}
         />
       )}
     </span>

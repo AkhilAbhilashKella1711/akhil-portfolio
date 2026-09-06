@@ -36,7 +36,8 @@ export function Recognition() {
                 <CompanyMark
                   letter={a.org.charAt(0)}
                   name={a.org}
-                  src={`/logos/${a.org.toLowerCase().replace(/\s+/g, "-")}.svg`}
+                  src={a.logoSrc ?? `/logos/${a.org.toLowerCase().replace(/\s+/g, "-")}.svg`}
+                  mono={a.logoMono}
                   size={42}
                   accent={i === 0 ? "var(--accent-1)" : i === 1 ? "var(--accent-2)" : "var(--accent-3)"}
                 />

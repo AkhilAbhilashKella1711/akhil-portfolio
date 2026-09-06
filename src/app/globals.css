@@ -605,6 +605,11 @@ html { scroll-snap-type: y mandatory; }
     linear-gradient(120deg, var(--accent-1), var(--accent-2)) border-box;
 }
 .tg.is-key svg { color: var(--accent-1); }
+
+/* White single-colour logos: keep them white on the dark ground, flip them
+   to ink on the light one. */
+.logo-mono { filter: none; }
+.light .logo-mono, :root:not(.dark) .logo-mono { filter: invert(1); }
 .tg.is-key:hover { border-color: transparent; filter: brightness(1.12); }
 
 /* Recognition */

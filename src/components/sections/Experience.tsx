@@ -27,7 +27,8 @@ export function Experience() {
                 <CompanyMark
                   letter={job.logo}
                   name={job.company}
-                  src={`/logos/${job.company.toLowerCase().replace(/\s+/g, "-")}.svg`}
+                  src={job.logoSrc}
+                  mono={job.logoMono}
                   size={48}
                   accent={job.accent}
                 />

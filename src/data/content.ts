@@ -46,6 +46,10 @@ export const STATS = [
 export type Experience = {
   company: string;
   logo: string;
+  /** File under /public/logos. Falls back to the monogram if it 404s. */
+  logoSrc?: string;
+  /** A one-colour mark (white artwork): inverted in the light theme. */
+  logoMono?: boolean;
   logoKind: "monogram" | "brand";
   brandId?: string;
   role: string;
@@ -63,6 +67,8 @@ export const EXPERIENCE: Experience[] = [
   {
     company: "Wexa AI",
     logo: "W",
+    logoSrc: "/logos/wexa-ai.png",
+    logoMono: true,
     logoKind: "monogram",
     role: "SDE I · Founding Engineer · Head of AI",
     location: "Hyderabad, India",
@@ -87,6 +93,7 @@ export const EXPERIENCE: Experience[] = [
   {
     company: "Revidd",
     logo: "R",
+    logoSrc: "/logos/revidd.png",
     logoKind: "monogram",
     role: "Software Engineer Trainee",
     location: "Visakhapatnam, India",
@@ -315,13 +322,16 @@ export const TICKER = [
   "react", "temporal", "kafka", "postgresql", "huggingface", "linux",
 ];
 
-export type Award = { year: string; title: string; org: string; detail: string; brandId?: string };
+export type Award = { year: string; title: string; org: string; detail: string; brandId?: string;
+  logoSrc?: string; logoMono?: boolean };
 
 export const AWARDS: Award[] = [
   {
     year: "2025",
     title: "Winner — Product Innovation Hackathon",
     org: "Wexa AI",
+    logoSrc: "/logos/wexa-ai.png",
+    logoMono: true,
     detail:
       "Ideated and built Pulse, an autonomous AI product manager, then took it from hackathon demo to a public Product Hunt launch with hundreds of early users.",
     brandId: "producthunt",
