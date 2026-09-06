@@ -21,9 +21,12 @@ export function Signal() {
           return (
             <Reveal key={s.label} delay={i * 0.05} y={18}>
               <div className="glass stat-card">
-                {/* a word carries no scale of its own, so it is set a size down */}
-                <span className={cx("stat-num", word && "is-word", i === 0 && "accent-text")}>
-                  {word ? s.value : <Counter value={s.value as number} suffix={s.suffix} />}
+                <span className="stat-head">
+                  {/* a word carries no scale of its own, so it is set a size down */}
+                  <span className={cx("stat-num", word && "is-word", i === 0 && "accent-text")}>
+                    {word ? s.value : <Counter value={s.value as number} suffix={s.suffix} />}
+                  </span>
+                  <span className="stat-unit">{s.unit}</span>
                 </span>
                 <span className="stat-label">{s.label}</span>
                 <span className="stat-tech">{s.tech}</span>

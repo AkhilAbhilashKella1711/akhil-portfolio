@@ -51,6 +51,8 @@ export const MANIFESTO = [
 export type Stat = {
   value: number | string;
   suffix?: string;
+  /** What the figure measures, set beside it — a bare number says nothing. */
+  unit: string;
   /** What was built. */
   label: string;
   /** The part that is not obvious. */
@@ -63,18 +65,21 @@ export const STATS: Stat[] = [
   {
     value: 95,
     suffix: "%",
+    unit: "fewer tokens",
     label: "CodeMesh — a code graph agents query over MCP",
     tech: "Tree-sitter parse into symbols and call edges, re-parsed incrementally against Blake3 content manifests",
-    sub: "Fewer tokens for the same answer, measured on a public repo",
+    sub: "For the same answer · measured across a public repo",
   },
   {
     value: 8,
+    unit: "systems in production",
     label: "Production systems on Wexa AI's agentic platform",
     tech: "Intent-based connector framework, prompt-driven coworker generator, hybrid Graph + Vector RAG, guarded action selection",
     sub: "Founding engineer · running in production · Head of AI",
   },
   {
     value: "E2E",
+    unit: "encrypted, end to end",
     label: "Tether — encrypted mirroring of live agent sessions",
     tech: "Your password never reaches the relay; Ed25519 device keys; a server that holds ciphertext and can open none of it",
     sub: "Open source · one runtime dependency, and no build step",
@@ -82,9 +87,10 @@ export const STATS: Stat[] = [
   {
     value: 70,
     suffix: "%",
+    unit: "of mail never seen by a model",
     label: "Matrix — triage that barely touches a model",
     tech: "People ranked by median reply latency in pure SQL; an LLM runs only on the genuinely ambiguous band",
-    sub: "Of mail dropped before any model call ever happens",
+    sub: "Dropped by rules before any model call ever happens",
   },
 ];
 

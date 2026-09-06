@@ -466,10 +466,14 @@ html { scroll-snap-type: y mandatory; }
 /* Stats */
 .stat-card { border-radius: 14px; padding: 1.35rem 1.25rem 1.5rem; }
 .stat-num {
-  display: block; font-size: clamp(1.7rem, 2.9vw, 2.2rem);
+  display: inline-block; font-size: clamp(1.7rem, 2.9vw, 2.2rem);
   font-weight: 600; letter-spacing: -0.04em; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+/* The figure and what it measures sit on one baseline — "95% fewer tokens"
+   reads as a sentence; "95%" alone reads as nothing until you find the caption. */
+.stat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.05rem 0.5rem; }
+.stat-unit { font-size: 0.9rem; font-weight: 500; letter-spacing: -0.01em; color: var(--fg-muted); }
 .stat-num.is-word { font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -0.03em; }
 .stat-label { display: block; margin-top: 0.85rem; font-size: 0.88rem; font-weight: 500; line-height: 1.4; color: var(--fg); letter-spacing: -0.012em; }
 .stat-tech { display: block; margin-top: 0.45rem; font-size: 0.8rem; line-height: 1.5; color: var(--fg-muted); }
