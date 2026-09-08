@@ -1,81 +1,38 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { useCallback, useState } from "react";
-import { Preloader } from "@/components/ui/Preloader";
-import { Cursor } from "@/components/ui/Cursor";
 import { Nav } from "@/components/ui/Nav";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { SlideDeck, Slide, SlideIndex } from "@/components/ui/SlideDeck";
-import { PlanetLabels } from "@/components/ui/PlanetLabels";
+import { Reveal } from "@/components/ui/Reveal";
+import { SmoothAnchors } from "@/components/ui/SmoothAnchors";
+import { AgentScene } from "@/components/three/AgentScene";
 import { Hero } from "@/components/sections/Hero";
-import { Ticker } from "@/components/sections/Ticker";
-import { Signal } from "@/components/sections/Signal";
-import { Approach } from "@/components/sections/Approach";
+import { About } from "@/components/sections/About";
+import { Inside } from "@/components/sections/Inside";
 import { Experience } from "@/components/sections/Experience";
-import { Systems } from "@/components/sections/Systems";
-import { Work } from "@/components/sections/Work";
 import { Stack } from "@/components/sections/Stack";
+import { ActBreak } from "@/components/sections/ActBreak";
+import { Work } from "@/components/sections/Work";
 import { Recognition } from "@/components/sections/Recognition";
 import { Contact } from "@/components/sections/Contact";
 
-const Scene = dynamic(() => import("@/components/three/Scene").then((m) => m.Scene), { ssr: false });
-
 export default function Home() {
-  const [started, setStarted] = useState(false);
-  const onDone = useCallback(() => setStarted(true), []);
-
   return (
     <>
-      <Preloader onDone={onDone} />
-      <Cursor />
-      <ScrollProgress />
-
-      <Scene />
-      <div className="veil" aria-hidden />
+      <AgentScene />
       <div className="grain" aria-hidden />
-      <PlanetLabels />
 
       <Nav />
-      <SlideIndex />
+      <Reveal />
+      <SmoothAnchors />
 
-      <SlideDeck>
-        <Slide id="intro" bleed={<Ticker />}>
-          <Hero start={started} />
-        </Slide>
-
-        <Slide id="signal">
-          <Signal />
-        </Slide>
-
-        <Slide id="approach">
-          <Approach />
-        </Slide>
-
-        <Slide id="experience">
-          <Experience />
-        </Slide>
-
-        <Slide id="systems" wide>
-          <Systems />
-        </Slide>
-
-        <Slide id="work">
-          <Work />
-        </Slide>
-
-        <Slide id="stack">
-          <Stack />
-        </Slide>
-
-        <Slide id="recognition">
-          <Recognition />
-        </Slide>
-
-        <Slide id="contact">
-          <Contact />
-        </Slide>
-      </SlideDeck>
+      <main>
+        <Hero />
+        <About />
+        <Inside />
+        <Experience />
+        <Stack />
+        <ActBreak />
+        <Work />
+        <Recognition />
+        <Contact />
+      </main>
     </>
   );
 }

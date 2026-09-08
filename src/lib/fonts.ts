@@ -1,15 +1,28 @@
-import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Archivo, DM_Mono, Newsreader } from "next/font/google";
 
-export const instrument = localFont({
-  src: [
-    { path: "../fonts/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-instrument",
+/**
+ * The three faces the design uses. next/font downloads and self-hosts them at
+ * build time, so the static export carries its own fonts and makes no
+ * request to Google at runtime.
+ */
+export const sans = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-export const sans = GeistSans;
-export const mono = GeistMono;
+export const mono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const serif = Newsreader({
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["300", "400", "500"],
+  variable: "--font-serif",
+  display: "swap",
+});

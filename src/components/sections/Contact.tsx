@@ -1,78 +1,54 @@
-"use client";
-
-import { PERSON } from "@/data/content";
-import { Magnetic } from "@/components/ui/Magnetic";
-import { Reveal } from "@/components/ui/Reveal";
-import { cx } from "@/lib/utils";
-
-type Link = { k: string; v: string; href: string; arrow: string; key?: boolean; download?: string };
-
-const LINKS: Link[] = [
-  { k: "Email", v: PERSON.email, href: `mailto:${PERSON.email}`, arrow: "→" },
-  { k: "Phone", v: PERSON.phone, href: `tel:${PERSON.phone.replace(/\s+/g, "")}`, arrow: "→" },
-  { k: "LinkedIn", v: "kella-akhil-abhilash", href: PERSON.linkedin, arrow: "↗" },
-  { k: "GitHub", v: "AkhilAbhilashKella1711", href: PERSON.github, arrow: "↗" },
-  { k: "Org", v: "AstraKratos", href: PERSON.githubOrg, arrow: "↗" },
-  {
-    k: "Résumé",
-    v: "Download PDF",
-    href: PERSON.resume,
-    arrow: "↓",
-    key: true,
-    download: "Akhil-Abhilash-K.pdf",
-  },
-];
-
-/** mailto:, tel: and the same-origin résumé all stay in place; the rest open away. */
-const isExternal = (href: string) => /^https?:/.test(href);
+import { SectionHead } from "@/components/ui/SectionHead";
+import { BrandIcon } from "@/components/ui/BrandIcon";
+import { LINKS } from "@/data/site";
+import { EMAIL, PHONE, PHONE_HREF } from "@/data/site-meta";
+import { Clock } from "@/components/ui/Clock";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export function Contact() {
   return (
-    <div className="flex flex-col justify-center">
-      <Reveal>
-        <p className="kicker mono-xs">
-          <b>09</b>
-          <span className="rule" />
-          Contact · usually replies same day
-        </p>
-        <h2 className="contact-title">
-          Building something that has to <span className="accent-text">work in production?</span>
+    <section id="contact" className="pad">
+      <div className="shell">
+        <SectionHead
+          no="07"
+          label="Contact"
+          note="Open to select work — founding-engineer roles, agentic AI systems, and backend architecture."
+        />
+        <h2 className="h2 stitle" style={{ maxWidth: "14ch" }}>
+          Let&apos;s build something that{" "}
+          <span className="it" style={{ fontWeight: 400 }}>holds up.</span>
         </h2>
-        <p className="lede mt-6 max-w-[52ch]">
-          I&rsquo;m open to backend and AI engineering roles, and happy to talk through an agent architecture
-          that isn&rsquo;t behaving. Résumé is below; the fastest route is email.
-        </p>
-      </Reveal>
 
-      <Reveal delay={0.1}>
-        <div className="contact-links">
-          {LINKS.map((l) => (
-            <Magnetic key={l.k} strength={0.1}>
-              <a
-                href={l.href}
-                target={isExternal(l.href) ? "_blank" : undefined}
-                rel={isExternal(l.href) ? "noopener noreferrer" : undefined}
-                download={l.download}
-                className={cx("glass contact-link", l.key && "is-key")}
-              >
-                <span className="mono-xs contact-k">{l.k}</span>
-                <span className="contact-v">{l.v}</span>
-                <span className="contact-go" aria-hidden>
-                  {l.arrow}
-                </span>
-              </a>
-            </Magnetic>
+        <a className="mail h2" style={{ marginTop: "2.5rem" }} href={`mailto:${EMAIL}`}>
+          <span className="u">{EMAIL}</span>
+        </a>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem 2.5rem", marginTop: "2rem", alignItems: "center" }}>
+          <a className="ul" href={`tel:${PHONE_HREF}`}>{PHONE}</a>
+          <CopyEmail />
+        </div>
+
+        <div className="links">
+          {LINKS.map(([icon, label, href, handle]) => (
+            <a className="lnk" href={href} target="_blank" rel="noreferrer" key={label + href}>
+              <span style={{ display: "flex", alignItems: "center", gap: ".9rem", color: "var(--muted)" }}>
+                <BrandIcon id={icon} label={label} size={16} />
+                <span style={{ color: "var(--ink)", fontSize: ".95rem", fontWeight: 500 }}>{label}</span>
+                <span className="lbl" style={{ textTransform: "none", letterSpacing: ".04em" }}>{handle}</span>
+              </span>
+              <span className="arw">↗</span>
+            </a>
           ))}
         </div>
-      </Reveal>
+      </div>
 
-      <p className="foot mono-xs">
-        <span>{PERSON.name}</span>
-        <i />
-        <span>{PERSON.location}</span>
-        <i />
-        <span>Backend · agent orchestration · applied GenAI</span>
-      </p>
-    </div>
+      <footer>
+        <div className="shell foot">
+          <span className="lbl">© 2026 Akhil Abhilash K</span>
+          <span className="lbl">Hyderabad · <Clock /> IST</span>
+          <a className="ul" href="#hero">Back to top ↑</a>
+        </div>
+      </footer>
+    </section>
   );
 }

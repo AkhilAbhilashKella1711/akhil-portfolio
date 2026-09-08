@@ -1,34 +1,48 @@
-"use client";
+import { SectionHead } from "@/components/ui/SectionHead";
+import { GROUPS } from "@/data/site";
+import { StackCell } from "@/components/ui/StackCell";
 
-import { STACK } from "@/data/content";
-import { BrandIcon } from "@/components/ui/BrandIcon";
-import { Reveal } from "@/components/ui/Reveal";
-import { cx } from "@/lib/utils";
-import { SlideHead } from "@/components/ui/SlideHead";
+/** Pad each group to a whole number of six-wide rows so the grid keeps its
+ *  ruled edges instead of ending ragged. */
+function pad(items: Array<[string | null, string]>) {
+  const out: Array<[string | null, string] | null> = [...items];
+  while (out.length % 6) out.push(null);
+  return out;
+}
 
 export function Stack() {
   return (
-    <>
-      <SlideHead index="07" kicker="Stack · gradient ring = daily driver" title="Tools I've shipped with" />
+    <section id="stack" className="pad">
+      <div className="shell">
+        <SectionHead
+          no="04"
+          label="Toolkit"
+          note="Everything below is something I've shipped with, not something I've read about."
+        />
+        <h2 className="h2 stitle">The Stack</h2>
 
-      <div className="stack-table">
-        {STACK.map((group, i) => (
-          <Reveal key={group.name} delay={i * 0.05} y={16} className="stack-row">
-            <div>
-              <p className="mono-xs text-fg-faint">{group.name}</p>
-              <p className="mono-xs mt-1 text-fg-faint/70">{group.note}</p>
+        <div style={{ marginTop: "2.5rem" }}>
+          {GROUPS.map(([name, note, items], i) => (
+            <div className="grp" key={name}>
+              <div>
+                <div className="sticky">
+                  <p className="lbl">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="h4" style={{ marginTop: ".6rem" }}>{name}</h3>
+                  <p className="small" style={{ marginTop: ".3rem", fontSize: ".8rem" }}>{note}</p>
+                </div>
+              </div>
+              <div className="rv">
+                <div className="cells">
+                  {pad(items).map((it, j) =>
+                    it ? <StackCell key={j} id={it[0]} label={it[1]} />
+                       : <span className="cell blank" key={j} />,
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {group.items.map((it) => (
-                <span key={it.label} className={cx("tg", it.key && "is-key")}>
-                  <BrandIcon id={it.id} label={it.label} size={13} />
-                  {it.label}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        ))}
+          ))}
+        </div>
       </div>
-    </>
+    </section>
   );
 }

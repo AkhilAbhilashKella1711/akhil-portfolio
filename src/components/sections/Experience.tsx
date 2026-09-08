@@ -1,66 +1,56 @@
-"use client";
-
-import { EXPERIENCE } from "@/data/content";
-import { BRAND_ICONS } from "@/data/brand-icons";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { BrandIcon } from "@/components/ui/BrandIcon";
-import { CompanyMark } from "@/components/ui/CompanyMark";
-import { Reveal } from "@/components/ui/Reveal";
-import { SlideHead } from "@/components/ui/SlideHead";
+import { brandName } from "@/data/brand";
+import { XP } from "@/data/site";
 
 export function Experience() {
   return (
-    <>
-      <SlideHead index="04" kicker="Experience · 2022 → present" title="Where the work happened" />
+    <section id="experience" className="pad">
+      <div className="shell">
+        <SectionHead
+          no="03"
+          label="Trajectory"
+          note="From building interfaces to owning the AI layer of a product company."
+        />
+        <h2 className="h2 stitle">Experience</h2>
 
-      <div className="flex flex-col">
-        {EXPERIENCE.map((job, i) => (
-          <Reveal key={job.company} as="article" delay={i * 0.08} className="job">
-            <div className="job-when mono-xs">
-              {job.period.replace("Present", "")}
-              {job.period.includes("Present") && <span className="text-[var(--accent-2)]">Present</span>}
-              <br />
-              {job.location}
-            </div>
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-4">
-                <CompanyMark
-                  letter={job.logo}
-                  name={job.company}
-                  src={job.logoSrc}
-                  mono={job.logoMono}
-                  size={48}
-                  accent={job.accent}
-                />
-                <div className="min-w-0">
-                  <h3 className="job-role">{job.role}</h3>
-                  <p className="mono-xs mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-fg-muted">
-                    <b style={{ color: job.accent, fontWeight: 500 }}>{job.company.toUpperCase()}</b>
-                    <span>{i === 0 ? "AI agentic automation platform" : "Video & streaming products"}</span>
+        <div style={{ marginTop: "3rem" }}>
+          {XP.map((x) => (
+            <div className="xp" key={x.co}>
+              <div>
+                <div className="sticky rv">
+                  <span className="comark">{x.mark}</span>
+                  <h3 className="h3" style={{ marginTop: "1.1rem" }}>{x.co}</h3>
+                  <p className="lbl" style={{ marginTop: ".7rem" }}>{x.period}</p>
+                  <p className="small" style={{ marginTop: "1rem", color: "var(--ink2)", fontWeight: 500 }}>
+                    {x.role}
                   </p>
+                  <p className="lbl" style={{ marginTop: ".35rem" }}>{x.loc}</p>
+                  <div className="tools">
+                    {x.stack.map((id) => (
+                      <span key={id} title={brandName(id, id)}>
+                        <BrandIcon id={id} label={brandName(id, id)} size={17} />
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <p className="job-summary">{job.summary}</p>
-
-              <ul className="job-points">
-                {job.highlights.slice(0, i === 0 ? 4 : 3).map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-
-              <div className="chip-row">
-                {job.stack.map((id) => (
-                  <span key={id} className="chip">
-                    <BrandIcon id={id} label={BRAND_ICONS[id]?.title ?? id} size={13} />
-                    {BRAND_ICONS[id]?.title ?? id}
-                  </span>
-                ))}
+              <div>
+                <p className="lede rv" style={{ maxWidth: "52ch" }}>{x.summary}</p>
+                <ul style={{ marginTop: "2rem" }}>
+                  {x.hl.map((h, i) => (
+                    <li className="hl rv" key={i}>
+                      <span className="lbl n">{String(i + 1).padStart(2, "0")}</span>
+                      <p>{h}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </Reveal>
-        ))}
+          ))}
+        </div>
       </div>
-    </>
+    </section>
   );
 }

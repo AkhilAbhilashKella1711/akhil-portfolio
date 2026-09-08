@@ -1,162 +1,43 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { cx, prefersReducedMotion } from "@/lib/utils";
+import { useEffect } from "react";
+import { prefersReducedMotion } from "@/lib/utils";
 
-type RevealProps = {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-  y?: number;
-  start?: string;
-  as?: "div" | "section" | "li" | "span" | "p" | "header" | "article";
-};
-
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  y = 26,
-  start = "top 88%",
-  as: Tag = "div",
-}: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
-
+/**
+ * Reveals anything carrying `.rv` as it enters the viewport. One observer for
+ * the whole page rather than a wrapper component per element, so the markup
+ * stays flat and the sections stay server-renderable.
+ */
+export function Reveal() {
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) {
-      gsap.set(el, { opacity: 1, y: 0 });
+    const all = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      all.forEach((el) => el.classList.add("in"));
       return;
     }
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.1,
-          delay,
-          ease: "expo.out",
-          scrollTrigger: { trigger: el, start, once: true },
-        },
-      );
+
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+
+    all.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 5) * 0.05}s`;
+      io.observe(el);
     });
-    return () => ctx.revert();
-  }, [delay, y, start]);
 
-  return (
-    <Tag ref={ref as never} className={cx("will-change-transform", className)} style={{ opacity: 0 }}>
-      {children}
-    </Tag>
-  );
-}
+    // A backstop: if anything never intersects (a collapsed container, a
+    // browser that mis-reports), the page must not be left with holes in it.
+    const t = setTimeout(() => all.forEach((el) => el.classList.add("in")), 3000);
 
-/** Words rise out of a mask, staggered. Best for headlines. */
-export function RevealText({
-  text,
-  className,
-  wordClassName,
-  start = "top 85%",
-  stagger = 0.045,
-  delay = 0,
-}: {
-  text: string;
-  className?: string;
-  wordClassName?: string;
-  start?: string;
-  stagger?: number;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const words = text.split(" ");
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const targets = el.querySelectorAll<HTMLElement>("[data-w]");
-    if (prefersReducedMotion()) {
-      gsap.set(targets, { yPercent: 0, opacity: 1 });
-      return;
-    }
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        targets,
-        { yPercent: 118, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1.05,
-          delay,
-          ease: "expo.out",
-          stagger,
-          scrollTrigger: { trigger: el, start, once: true },
-        },
-      );
-    }, el);
-    return () => ctx.revert();
-  }, [start, stagger, delay]);
-
-  return (
-    <span ref={ref} className={className}>
-      {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
-          <span data-w className={cx("inline-block", wordClassName)} style={{ opacity: 0 }}>
-            {w}
-            {i < words.length - 1 ? " " : ""}
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-/** Body copy that lights up word-by-word as it crosses the viewport. */
-export function ScrollHighlightText({ text, className }: { text: string; className?: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const words = text.split(" ");
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const targets = el.querySelectorAll<HTMLElement>("[data-hw]");
-    if (prefersReducedMotion()) {
-      gsap.set(targets, { opacity: 1 });
-      return;
-    }
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        targets,
-        { opacity: 0.16 },
-        {
-          opacity: 1,
-          ease: "none",
-          stagger: 0.5,
-          scrollTrigger: {
-            trigger: el,
-            start: "top 78%",
-            end: "bottom 52%",
-            scrub: 0.6,
-          },
-        },
-      );
-    }, el);
-    return () => {
-      ctx.revert();
-      ScrollTrigger.refresh();
-    };
+    return () => { clearTimeout(t); io.disconnect(); };
   }, []);
 
-  return (
-    <p ref={ref} className={className}>
-      {words.map((w, i) => (
-        <span key={i} data-hw style={{ opacity: 0.16 }}>
-          {w}
-          {i < words.length - 1 ? " " : ""}
-        </span>
-      ))}
-    </p>
-  );
+  return null;
 }

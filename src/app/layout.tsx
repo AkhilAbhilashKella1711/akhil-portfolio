@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { instrument, sans, mono } from "@/lib/fonts";
+import { sans, mono, serif } from "@/lib/fonts";
 import { PERSON } from "@/data/content";
 import site from "@/data/site.json";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -35,8 +34,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3F2EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#06070B" },
+    { media: "(prefers-color-scheme: light)", color: "#EAEAE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090B" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -47,12 +46,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${instrument.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
     >
       <body>
-        <ThemeProvider>
-          <SmoothScroll>{children}</SmoothScroll>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

@@ -1,32 +1,39 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
-import { prefersReducedMotion } from "@/lib/utils";
 
-/** Four-figure counts read as money without a separator — 4394 vs 4,394. */
-const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
-
-export function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
+/**
+ * Counts up once, when it first comes into view. An observer rather than a
+ * scroll handler, so it still runs for someone who lands on an anchor and
+ * never scrolls.
+ */
+export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (prefersReducedMotion()) { el.textContent = `${fmt(value)}${suffix}`; return; }
 
-    const obj = { n: 0 };
-    const ctx = gsap.context(() => {
-      gsap.to(obj, {
-        n: value,
-        duration: 1.9,
-        ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        onUpdate: () => { el.textContent = `${fmt(obj.n)}${suffix}`; },
-      });
-    });
-    return () => ctx.revert();
-  }, [value, suffix]);
+    let raf = 0;
+    const run = () => {
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / 1400);
+        const eased = 1 - Math.pow(1 - k, 4);
+        el.textContent = Math.round(to * eased) + suffix;
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
 
-  return <span ref={ref}>0{suffix}</span>;
+    if (!("IntersectionObserver" in window)) { run(); return; }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { run(); io.disconnect(); } }),
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  }, [to, suffix]);
+
+  return <span ref={ref}>{`0${suffix}`}</span>;
 }
