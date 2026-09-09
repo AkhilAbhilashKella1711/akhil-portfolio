@@ -5,18 +5,18 @@ import { NAV } from "@/data/content";
 import { slideStore } from "@/lib/slides";
 
 /**
- * Names the worlds. Positions come from the scene's projection pass, applied
- * here in a plain rAF loop so the labels stay crisp DOM text rather than
- * pixels in the canvas.
+ * Names each slide's focus point on the car. Positions come from the
+ * scene's projection pass, applied here in a plain rAF loop so the labels
+ * stay crisp DOM text rather than pixels in the canvas.
  */
-export function PlanetLabels() {
+export function PartLabels() {
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
-  const planets = NAV.slice(1); // slide 0 is the wide shot
+  const slides = NAV.slice(1); // slide 0 is the wide shot
 
   useEffect(() => {
     let raf = 0;
     const tick = () => {
-      planets.forEach((_, i) => {
+      slides.forEach((_, i) => {
         const el = refs.current[i];
         const p = slideStore.labels[i];
         if (!el || !p) return;
@@ -32,11 +32,11 @@ export function PlanetLabels() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [planets]);
+  }, [slides]);
 
   return (
     <div className="planet-labels" aria-hidden>
-      {planets.map((n, i) => (
+      {slides.map((n, i) => (
         <span
           key={n.id}
           ref={(el) => {

@@ -1,5 +1,6 @@
 "use client";
 
+import * as THREE from "three";
 import { NAV } from "@/data/content";
 import { prefersReducedMotion } from "@/lib/utils";
 
@@ -8,7 +9,7 @@ import { prefersReducedMotion } from "@/lib/utils";
  *
  * `beat` is continuous: 3.0 means slide 3 is framed, 3.5 means the camera is
  * halfway between slides 3 and 4. The scene interpolates poses along it, so
- * the flight between worlds reads as one move rather than a cut.
+ * the flight between slides reads as one move rather than a cut.
  */
 export type LabelPoint = { x: number; y: number; on: boolean };
 
@@ -17,8 +18,21 @@ export const slideStore = {
   index: 0,
   pointer: { x: 0, y: 0 },
   smooth: { x: 0, y: 0 },
-  /** Screen position of each planet, written by the scene each frame. */
+  /** Screen position of each slide's focus point, written by the scene each frame. */
   labels: [] as LabelPoint[],
+  /**
+   * The car's bounds, written once by the Car component after the GLTF
+   * loads (`ready` flips true then). `halfExtents` is world-space (x:
+   * half-width, y: half-height, z: half-length) — the camera rig uses it to
+   * bias a slide's look-at point toward a specific region (front, cabin, a
+   * wheel, a flank) instead of always the geometric centre.
+   */
+  car: {
+    center: new THREE.Vector3(0, 1.2, 0),
+    radius: 4.6,
+    halfExtents: new THREE.Vector3(1.9, 1.3, 4.6),
+    ready: false,
+  },
 };
 
 export const SLIDE_COUNT = NAV.length;

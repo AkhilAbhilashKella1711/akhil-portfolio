@@ -7,7 +7,7 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Nav } from "@/components/ui/Nav";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { SlideDeck, Slide, SlideIndex } from "@/components/ui/SlideDeck";
-import { PlanetLabels } from "@/components/ui/PlanetLabels";
+import { PartLabels } from "@/components/ui/PartLabels";
 import { Hero } from "@/components/sections/Hero";
 import { Ticker } from "@/components/sections/Ticker";
 import { Signal } from "@/components/sections/Signal";
@@ -34,7 +34,7 @@ export default function Home() {
       <Scene />
       <div className="veil" aria-hidden />
       <div className="grain" aria-hidden />
-      <PlanetLabels />
+      <PartLabels />
 
       <Nav />
       <SlideIndex />

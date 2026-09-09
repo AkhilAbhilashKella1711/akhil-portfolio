@@ -587,31 +587,41 @@ export const SYSTEMS: System[] = [
 ];
 
 /* ------------------------------------------------------------------
-   The system: one world per slide. Slide 0 (intro) is the wide shot,
-   so PLANETS[i] belongs to NAV[i + 1].
+   The car: one framing of the BMW per slide, index-aligned with NAV —
+   CAR_FOCUS[i] belongs to NAV[i]. `az` sweeps a full, even circle across
+   the 9 slides (0.785 rad — 45° — per step, so it never reverses and
+   never covers more ground between two adjacent slides than the last
+   step did); 1.5 rad reads as a front three-quarter view of this model,
+   so the sweep bookends on the front at the intro and again at Contact.
+   `bias` nudges the look-at point toward a region of the car — cabin,
+   a wheel — that a pure azimuth/elevation orbit around the geometric
+   centre wouldn't reliably frame on its own; it's a fraction of the
+   car's own half-extents, in world space (x: side, y: up, z: length).
+   The car itself is never altered: it renders exactly as the asset
+   ships it, and only the camera moves.
    ------------------------------------------------------------------ */
-export type PlanetSpec = {
-  orbit: number;      // orbital radius
-  radius: number;     // body radius
-  a: string;          // lit hue
-  b: string;          // shadow hue
-  speed: number;      // radians/sec
-  phase: number;
-  spin: number;
-  moons?: number;
-  ring?: { inner: number; outer: number; tilt: number };
+export type CarFocus = {
+  az: number;          // azimuth around the car, radians
+  el: number;           // elevation angle, radians
+  distFactor: number;   // camera distance, as a multiple of the car's half-length
+  bias?: { x?: number; y?: number; z?: number };
+  /**
+   * Vertical field of view in degrees, defaulting to the deck's usual 32.
+   * The two shots taken from inside the cabin widen it: at 32° a camera
+   * sitting where a head would sit is pressed right up against the wheel,
+   * the way a telephoto lens is useless in a small room.
+   */
+  fov?: number;
 };
 
-export const PLANETS: PlanetSpec[] = [
-  { orbit: 3.6,  radius: 0.42, a: "#8B7BFF", b: "#2E2390", speed: 0.110, phase: 0.4, spin: 0.6,  moons: 1 },
-  { orbit: 4.9,  radius: 0.56, a: "#5EE2D0", b: "#0E5F58", speed: 0.085, phase: 2.1, spin: 0.45 },
-  { orbit: 6.3,  radius: 0.72, a: "#A6CCFF", b: "#3946B8", speed: 0.068, phase: 3.9, spin: 0.5,
-    ring: { inner: 1.35, outer: 1.95, tilt: 0.55 } },
-  { orbit: 8.0,  radius: 0.98, a: "#FFB86B", b: "#8F3A20", speed: 0.052, phase: 5.3, spin: 0.9,  moons: 2 },
-  { orbit: 9.7,  radius: 0.62, a: "#6FE7B4", b: "#155C4A", speed: 0.043, phase: 0.9, spin: 0.4,
-    ring: { inner: 1.3, outer: 1.7, tilt: 1.1 } },
-  { orbit: 11.3, radius: 0.52, a: "#C3C0E0", b: "#3C3868", speed: 0.036, phase: 2.8, spin: 0.7 },
-  { orbit: 12.9, radius: 0.46, a: "#FF8FC8", b: "#6E2360", speed: 0.030, phase: 4.6, spin: 0.55, moons: 1 },
-  { orbit: 14.6, radius: 0.68, a: "#EEF4FF", b: "#5A72B8", speed: 0.025, phase: 1.6, spin: 0.35,
-    ring: { inner: 1.25, outer: 1.5, tilt: 0.3 } },
+export const CAR_FOCUS: CarFocus[] = [
+  { az: 0.70, el: 0.26, distFactor: 3.30 }, // intro — front three-quarter, from the left
+  { az: 1.40, el: 0.16, distFactor: 3.05 }, // signal — left side
+  { az: 3.14, el: 0.08, distFactor: 0.32, fov: 65, bias: { x: 0.35, y: 0.21, z: 0.32 } }, // approach — inside, driver's seat at the wheel
+  { az: 1.40, el: 0.10, distFactor: 1.30, bias: { y: -0.55, z: 0.62 } }, // experience — tyres
+  { az: 4.20, el: 0.16, distFactor: 3.05 }, // systems — right side
+  { az: 4.20, el: 1.30, distFactor: 2.70 }, // work — top down
+  { az: 5.50, el: 0.52, distFactor: 2.20, bias: { z: 0.34 } }, // stack — down over the hood
+  { az: 2.80, el: 0.20, distFactor: 2.20, bias: { z: -0.28 } }, // recognition — boot, head on at the rear
+  { az: 3.14, el: 0.06, distFactor: 0.48, fov: 62, bias: { y: 0.16, z: 0.30 } }, // contact — inside, from the back seat forward
 ];
