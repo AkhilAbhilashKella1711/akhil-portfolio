@@ -268,6 +268,29 @@ html { scroll-snap-type: y mandatory; }
 .slide-dot:hover span, .slide-dot[aria-current="true"] span { opacity: 1; transform: none; }
 .slide-dot[aria-current="true"] span { color: var(--fg-soft); }
 
+/* Up arrow home to the first slide. Sits under the header and the mobile
+   sheet so an open menu covers it, and above the beat index it shares an edge
+   with. Hidden state keeps it mounted so the fade has something to run on. */
+.to-top {
+  position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 65;
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--glass);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--fg-muted); cursor: pointer;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo),
+              border-color 0.35s, color 0.35s;
+}
+.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--accent-1); border-color: var(--accent-1); }
+.to-top svg { transition: transform 0.4s var(--ease-out-expo); }
+.to-top:hover svg { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transform: none; transition: opacity 0.2s linear; }
+  .to-top:hover svg { transform: none; }
+}
+
 /* Planet name tags, positioned by the scene */
 .planet-labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 @media (max-width: 899px) { .planet-labels { display: none; } }

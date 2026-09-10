@@ -6,6 +6,7 @@ import { Preloader } from "@/components/ui/Preloader";
 import { Cursor } from "@/components/ui/Cursor";
 import { Nav } from "@/components/ui/Nav";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { SlideDeck, Slide, SlideIndex } from "@/components/ui/SlideDeck";
 import { PlanetLabels } from "@/components/ui/PlanetLabels";
 import { Hero } from "@/components/sections/Hero";
@@ -38,6 +39,7 @@ export default function Home() {
 
       <Nav />
       <SlideIndex />
+      <BackToTop />
 
       <SlideDeck>
         <Slide id="intro" bleed={<Ticker />}>
