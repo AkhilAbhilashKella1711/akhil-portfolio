@@ -22,6 +22,15 @@ export const PERSON = {
     "Software Development Engineer with 3+ years designing, building and scaling Python backend systems, FastAPI services, microservices and AI-driven automation platforms — from LLM orchestration and hybrid Graph + Vector RAG to multi-agent workflows running in production.",
 };
 
+/**
+ * Search keywords, shared by the page metadata and the Person JSON-LD.
+ * One list so the two can never drift into describing different people.
+ */
+export const KEYWORDS = [
+  "Akhil Abhilash", "AI Engineer", "Python Backend Engineer", "FastAPI",
+  "Agentic AI", "Graph RAG", "LLM orchestration", "Founding Engineer", "Wexa AI", "CodeMesh",
+];
+
 export const ACT_I = {
   index: "01",
   kicker: "Act I",

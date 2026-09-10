@@ -1,4 +1,5 @@
 {
   "url": "https://akhilabhilashkella.com",
-  "_": "The one place the live domain is written. Set it to your apex domain, no trailing slash. layout.tsx, the sitemap, robots.txt and public/CNAME are all derived from it, so nothing else needs editing."
+  "gaId": "G-20HFHV5PCM",
+  "_": "The one place the live domain is written. Set url to your apex domain, no trailing slash. layout.tsx, the sitemap, robots.txt, the JSON-LD and public/CNAME are all derived from it, so nothing else needs editing. gaId is the Google Analytics 4 measurement ID (G-XXXXXXXXXX); leave it empty and no analytics script is emitted at all."
 }

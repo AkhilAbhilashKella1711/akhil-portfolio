@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { instrument, sans, mono } from "@/lib/fonts";
-import { PERSON } from "@/data/content";
+import { KEYWORDS, PERSON } from "@/data/content";
 import site from "@/data/site.json";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { Analytics } from "@/components/providers/Analytics";
+import { personJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,10 +16,7 @@ export const metadata: Metadata = {
     template: `%s · ${PERSON.name}`,
   },
   description: PERSON.summary,
-  keywords: [
-    "Akhil Abhilash", "AI Engineer", "Python Backend Engineer", "FastAPI",
-    "Agentic AI", "Graph RAG", "LLM orchestration", "Founding Engineer", "Wexa AI", "CodeMesh",
-  ],
+  keywords: KEYWORDS,
   authors: [{ name: PERSON.name, url: PERSON.github }],
   creator: PERSON.name,
   openGraph: {
@@ -50,9 +49,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${sans.variable} ${mono.variable} ${instrument.variable}`}
     >
       <body>
+        {/* Structured data is for crawlers, not the DOM, so it ships serialized. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
+        />
         <ThemeProvider>
           <SmoothScroll>{children}</SmoothScroll>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
