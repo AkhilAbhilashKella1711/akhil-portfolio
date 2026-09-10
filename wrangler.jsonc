@@ -1,0 +1,13 @@
+{
+  // Without this file, `wrangler deploy` auto-detects Next.js, assumes a server
+  // app, and runs the OpenNext adapter — which builds `.next/standalone` and
+  // fails, because next.config.ts sets `output: "export"` and there is no
+  // server to bundle. Auto-configuration is skipped whenever a wrangler config
+  // is present, so this file exists to say: it is just a folder of files.
+  "name": "akhil-portfolio",
+  "compatibility_date": "2026-09-10",
+  "assets": {
+    // `npm run build` writes the static export here.
+    "directory": "./out"
+  }
+}
